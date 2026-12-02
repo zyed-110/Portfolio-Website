@@ -4742,3 +4742,300 @@ html.light-theme .education-card {
 html.light-theme .edu-institution {
   color: #0f172a;
 }
+
+/* --------------------------------------------------------------------------
+   PROJECT DETAILS & IN-DEPTH CASE STUDY MODAL
+   -------------------------------------------------------------------------- */
+.project-details-modal-content {
+  max-width: 950px;
+  width: 92%;
+  max-height: 90vh;
+  background: #080b12;
+  border: 1px solid var(--accent-cyan);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 0 60px rgba(6, 182, 212, 0.28);
+  display: flex;
+  flex-direction: column;
+}
+
+html.light-theme .project-details-modal-content {
+  background: #ffffff;
+  border-color: rgba(6, 182, 212, 0.4);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+}
+
+.details-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  background: #06080d;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html.light-theme .details-toolbar {
+  background: #f8fafc;
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+
+.details-toolbar-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.details-badge-cat {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.details-modal-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0;
+  line-height: 1.25;
+}
+
+html.light-theme .details-modal-title {
+  color: #0f172a;
+}
+
+.details-modal-body {
+  padding: 24px;
+  overflow-y: auto;
+  max-height: calc(90vh - 80px);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Quick Specs Strip inside Modal */
+.details-quick-specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+html.light-theme .details-quick-specs {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.spec-item-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.spec-item-val {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+html.light-theme .spec-item-val {
+  color: #1e293b;
+}
+
+/* Section Cards inside Modal */
+.details-section-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+html.light-theme .details-section-card {
+  background: #f8fafc;
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+.details-section-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.details-section-p {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+html.light-theme .details-section-p {
+  color: #475569;
+}
+
+/* Categorized Tech Badges Grid */
+.details-tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.details-tech-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.details-tech-group-title {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+html.light-theme .details-tech-group-title {
+  color: #0f172a;
+}
+
+.details-tech-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Challenges and Solutions Cards */
+.details-challenge-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 14px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+@media (max-width: 768px) {
+  .details-challenge-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+.challenge-side {
+  border-left: 3px solid #ef4444;
+  padding-left: 12px;
+}
+
+.solution-side {
+  border-left: 3px solid #10b981;
+  padding-left: 12px;
+}
+
+.challenge-side h5,
+.solution-side h5 {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.challenge-side h5 { color: #f87171; }
+.solution-side h5 { color: #34d399; }
+
+.challenge-side p,
+.solution-side p {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Gallery Strip inside Modal */
+.details-gallery-strip {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 8px 0 12px;
+}
+
+.details-gallery-item {
+  width: 180px;
+  height: 110px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  flex-shrink: 0;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.details-gallery-item:hover {
+  transform: scale(1.04);
+  border-color: var(--accent-cyan);
+}
+
+.details-gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.details-gallery-item .video-play-tag {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.5rem;
+}
+
+/* Modal Actions Bar */
+.details-actions-bar {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 8px;
+}
+
+html.light-theme .details-actions-bar {
+  border-top-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

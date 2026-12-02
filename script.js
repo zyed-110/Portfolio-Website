@@ -1,20 +1,52 @@
 // --- 2026 Warm Tech-Minimalist (HorizonX / Rabbit R1) Portfolio Logic ---
 
-// Projects Database
+// Projects Database with Comprehensive Technical Case Studies
 const PROJECTS_DATA = [
   {
+    id: "ai-navigation",
     name: "AI Navigation System",
-    short_desc: "Architected a real-time conversational navigation and location tracking engine utilizing FastAPI, React Native, and PostgreSQL. Implemented destination coordinate identification, geographic dataset processing, dynamic GIS route algorithms, and voice guidance.",
-    status: "STABLE",
-    version: "v1.0.4",
+    category: "Artificial Intelligence / Mobile Development",
+    architecture_type: "Full-Stack Geospatial & Computer Vision",
+    short_desc: "An AI-powered accessible walking navigation application combining GPS tracking, spoken commands, map navigation, location datasets and camera-based object detection.",
+    status: "STABLE RELEASE v1.0.4",
     github: "https://github.com/zyed-110/AI-Navigation-System",
     live_demo: "",
-    tech_stack: ["Python", "FastAPI", "React Native", "TypeScript", "PostgreSQL", "GIS APIs", "NLP"],
+    problem_statement: "Visually impaired pedestrians and outdoor travelers in unfamiliar urban environments face continuous safety risks due to lack of real-time obstacle awareness, static map navigation interfaces, and reliance on complex touch gestures.",
+    project_objective: "Engineer an accessible walking navigation application that integrates GPS location tracking, voice-driven turn-by-turn guidance, destination datasets, and live camera-based obstacle identification.",
+    technical_architecture: "Cross-platform mobile architecture built with React Native and TypeScript, interfacing with a high-throughput Python FastAPI backend. Spatial routing algorithms leverage PostgreSQL and GIS coordinate datasets. Computer vision inference processes live camera frames to provide instant auditory obstacle alerts.",
+    tech_categorized: {
+      backend: ["Python", "FastAPI", "Uvicorn", "RESTful Architecture"],
+      frontend: ["React Native", "TypeScript", "Expo", "Audio Synthesizer"],
+      ai_ml: ["Computer Vision (OpenCV)", "NLP Intent Parsing", "Speech Recognition", "TTS"],
+      database_apis: ["PostgreSQL", "GIS APIs", "Mapbox/OpenStreetMap", "Geofencing"],
+      tools: ["Git", "GitHub", "VS Code", "Expo Go"]
+    },
+    tech_stack: ["Python", "FastAPI", "React Native", "TypeScript", "PostgreSQL", "GIS APIs", "OpenCV", "NLP"],
     key_capabilities: [
+      "GPS-based real-time location tracking",
       "Intelligent destination and location identification",
       "Location dataset containing destination names and geographic coordinates",
-      "Latitude and longitude coordinate processing and geofencing",
-      "Turn-by-turn navigation and live location tracking functionality"
+      "Spoken commands and responsive voice guidance",
+      "Turn-by-turn route navigation and arrival estimation",
+      "Camera-based obstacle and object detection",
+      "Accessible, hands-free navigation experience"
+    ],
+    implementation_details: [
+      "Engineered continuous GPS telemetry processing with noise filtering to maintain stable positioning during pedestrian walking paces.",
+      "Curated and indexed localized geospatial datasets containing geographic coordinates, landmark waypoints, and accessible paths.",
+      "Integrated natural language parsing to resolve verbal user destination queries into exact geographic coordinates.",
+      "Implemented a lightweight computer vision pipeline using OpenCV to detect obstacles and depth barriers in real-time camera feeds.",
+      "Built dedicated Guardian remote monitoring views with live location telemetry updates for enhanced user safety."
+    ],
+    challenges_solutions: [
+      {
+        challenge: "Processing real-time camera frames on mobile devices while concurrently maintaining smooth GPS navigation caused CPU bottlenecks.",
+        solution: "Decoupled visual inference with asynchronous frame sampling and background thread processing, offloading routing computation to the FastAPI server."
+      },
+      {
+        challenge: "Inaccurate GPS readings and multipath signal reflections in dense urban streets caused false turn-by-turn guidance.",
+        solution: "Implemented Kalman-filter smoothing algorithms over raw latitude/longitude feeds to produce stable trajectory estimates."
+      }
     ],
     media: [
       { type: "image", src: "Screenshots/AI Navigation/Navigator/WhatsApp Image 2026-07-17 at 4.48.12 PM.jpeg", caption: "Navigator View — Real-Time Turn-by-Turn Route Guidance" },
@@ -28,61 +60,152 @@ const PROJECTS_DATA = [
     ]
   },
   {
+    id: "neurocare-ai",
     name: "NeuroCare AI",
-    short_desc: "Clinical machine learning screening platform for early Parkinson's disease and autism detection. Built with Python and Streamlit, featuring patient data management and longitudinal progress visualization.",
-    status: "PROTOTYPE",
-    version: "v1.0.0",
-    github: "",
+    category: "Healthcare AI / Machine Learning",
+    architecture_type: "Supervised ML Screening & Analytics Pipeline",
+    short_desc: "An intelligent medical screening platform designed for early Parkinson's disease and autism detection using machine learning.",
+    status: "PROTOTYPE v1.0.0",
+    github: "https://github.com/zyed-110",
     live_demo: "",
+    problem_statement: "Early detection of neurodegenerative conditions such as Parkinson's and behavioral disorders such as autism is severely hindered by subjective clinical evaluations, high diagnostic expenses, and late-stage symptom presentation.",
+    project_objective: "Build an accessible, interpretable clinical machine learning screening dashboard that processes acoustic vocal biomarkers and validated behavioral datasets to compute risk likelihood scores and track patient trajectories.",
+    technical_architecture: "Modular Python data science pipeline utilizing Scikit-Learn for feature preprocessing, model training, and probabilistic classification. Interactive clinician interface deployed on Streamlit with dynamic visualizations powered by Pandas and NumPy.",
+    tech_categorized: {
+      backend: ["Python 3.10+", "Data Pipelines", "Model Serialization"],
+      frontend: ["Streamlit UI", "Interactive Clinical Analytics", "Data Tables"],
+      ai_ml: ["Scikit-Learn", "Random Forest", "Support Vector Machines (SVM)", "Acoustic Biomarkers"],
+      database_apis: ["Pandas DataFrames", "NumPy", "Clinical Record Storage"],
+      tools: ["Jupyter Notebook", "VS Code", "Git", "GitHub"]
+    },
     tech_stack: ["Python", "Machine Learning", "Streamlit", "Scikit-Learn", "Pandas", "NumPy"],
     key_capabilities: [
-      "Early Parkinson's disease and autism screening models",
-      "Machine learning-based risk assessment and prediction pipelines",
-      "Comprehensive patient information and clinical record management",
-      "Interactive patient progress tracking and longitudinal health visualization",
-      "Streamlit and Python-based rapid deployment interface"
+      "Parkinson's disease prediction using biomarker features",
+      "Autism spectrum disorder behavioral screening",
+      "Machine learning classification algorithms",
+      "Comprehensive patient information management",
+      "Disease risk and severity estimation metrics",
+      "Longitudinal patient progress tracking",
+      "Visual analytics dashboard via Streamlit"
+    ],
+    implementation_details: [
+      "Trained supervised classification algorithms on clinical biomedical voice measurements (jitter, shimmer, fundamental frequency perturbations) for Parkinson's screening.",
+      "Constructed autism spectrum behavioral screening pipelines utilizing validated multi-factor survey scoring datasets.",
+      "Implemented automated feature scaling, missing value imputation, and correlation matrix analysis with Pandas and NumPy.",
+      "Designed a clean Streamlit interface allowing clinicians to upload patient metrics, view predictive confidence meters, and export evaluations.",
+      "Engineered longitudinal progress tracking charts to visualize patient status evolution across recurring screening visits."
+    ],
+    challenges_solutions: [
+      {
+        challenge: "High dimensionality and multicollinearity in vocal impairment biomarker features led to model overfitting on smaller clinical cohorts.",
+        solution: "Applied Principal Component Analysis (PCA) and recursive feature elimination (RFE) to isolate the top 10 most predictive biomedical features."
+      },
+      {
+        challenge: "Imbalanced class distribution between healthy controls and positive screening subjects caused disproportionate false negatives.",
+        solution: "Employed stratified cross-validation and adjusted decision classification thresholds based on ROC-AUC curves to maximize diagnostic sensitivity."
+      }
     ],
     media: [
       { type: "placeholder", title: "NeuroCare AI Diagnostic Dashboard", caption: "Early Parkinson's & Autism Screening ML Architecture with Patient Progress Tracking [Screenshots Coming Soon]" }
     ]
   },
   {
-    name: "EV – Personal AI Assistant",
-    short_desc: "Architected a real-time personal AI assistant with conversational voice interaction, persistent context memory, intelligent multi-model routing, and operating system / browser automation.",
-    status: "PROTOTYPE",
-    version: "v2.5.0",
-    github: "",
+    id: "ev-assistant",
+    name: "EV — Personal AI Assistant",
+    category: "Artificial Intelligence",
+    architecture_type: "Asynchronous Multi-Agent Desktop Architecture",
+    short_desc: "A real-time personal AI assistant with conversational voice interaction, persistent context memory, intelligent multi-model routing, and automated desktop execution.",
+    status: "PROTOTYPE v2.5.0",
+    github: "https://github.com/zyed-110",
     live_demo: "",
+    problem_statement: "Traditional voice assistants are restricted to closed cloud ecosystems, lack persistent contextual memory across sessions, and are unable to execute direct desktop automation, terminal operations, or browser workflows.",
+    project_objective: "Architect a personal AI desktop assistant capable of natural low-latency voice interaction, intelligent multi-model query routing, persistent memory storage, and autonomous desktop/browser task execution.",
+    technical_architecture: "Full-duplex client-server architecture combining a React/TypeScript interface with a high-performance Python FastAPI backend via WebSockets. Conversation context and memory embeddings are persisted in Supabase PostgreSQL. Automation workers utilize Selenium and PyAutoGUI.",
+    tech_categorized: {
+      backend: ["Python", "FastAPI", "WebSockets", "Asyncio Task Queues"],
+      frontend: ["React", "TypeScript", "Audio Visualizer UI", "TailwindCSS"],
+      ai_ml: ["Multi-Model Routing", "Speech Recognition", "TTS", "Context Reasoning"],
+      database_apis: ["Supabase PostgreSQL", "Persistent Context Store", "Session History"],
+      tools: ["Selenium WebDriver", "PyAutoGUI", "Git", "VS Code"]
+    },
     tech_stack: ["Python", "FastAPI", "React", "TypeScript", "Supabase", "WebSockets", "Selenium", "PyAutoGUI"],
     key_capabilities: [
-      "Conversational voice interaction with low-latency Speech-to-Text and Text-to-Speech",
-      "Persistent memory architecture with Supabase PostgreSQL state storage",
-      "Intelligent multi-model routing selecting optimal AI models based on query complexity",
-      "Browser and desktop automation using Selenium and PyAutoGUI",
-      "Application and terminal command orchestration"
+      "Modular client-server system architecture",
+      "Real-time conversational voice interaction (Speech Recognition & TTS)",
+      "Persistent conversation memory backed by Supabase PostgreSQL",
+      "Intelligent multi-model routing based on prompt complexity",
+      "Browser and desktop workflow automation via Selenium & PyAutoGUI",
+      "Local application execution and terminal command orchestration"
+    ],
+    implementation_details: [
+      "Engineered bi-directional WebSocket pipelines to stream audio chunks and receive real-time transcribed responses with minimal latency.",
+      "Developed a dynamic prompt router that evaluates user intent and complexity, selecting optimal AI models for code, research, or system control.",
+      "Implemented a persistent memory subsystem using Supabase PostgreSQL to store conversation context, user habits, and custom commands.",
+      "Created an automation bridge using PyAutoGUI for OS window control, keyboard entry, and file system navigation.",
+      "Built headless and visible browser automation scripts with Selenium for automated form filling and web data gathering."
+    ],
+    challenges_solutions: [
+      {
+        challenge: "Blocking desktop automation tasks (e.g., PyAutoGUI mouse movements) stalled asynchronous WebSocket communication and voice output.",
+        solution: "Decoupled automation workers into separate thread pools with event-driven background queues, keeping the main async event loop responsive."
+      },
+      {
+        challenge: "Managing token context limits while preserving conversational memory across extended desktop sessions.",
+        solution: "Designed a rolling context summarizer that condenses past dialogue turns into structured key-value memories in Supabase."
+      }
     ],
     media: [
-      { type: "image", src: "Screenshots/EV Assistant/1.png", caption: "EV Assistant — Core Voice & Command Architecture" },
-      { type: "image", src: "Screenshots/EV Assistant/2.png", caption: "EV Assistant — Real-Time Model Routing & Speech Processing" },
+      { type: "image", src: "Screenshots/EV Assistant/1.png", caption: "EV Assistant — Voice Architecture & System Control" },
+      { type: "image", src: "Screenshots/EV Assistant/2.png", caption: "EV Assistant — Real-Time Speech Processing & Model Routing" },
       { type: "image", src: "Screenshots/EV Assistant/3.png", caption: "EV Assistant — Browser Automation & Application Control" },
-      { type: "image", src: "Screenshots/EV Assistant/4.png", caption: "EV Assistant — Persistent Context Memory & Supabase Backend" },
-      { type: "image", src: "Screenshots/EV Assistant/5.png", caption: "EV Assistant — Interactive Desktop Workflow Automation" }
+      { type: "image", src: "Screenshots/EV Assistant/4.png", caption: "EV Assistant — Persistent Memory & Supabase Context Backend" },
+      { type: "image", src: "Screenshots/EV Assistant/5.png", caption: "EV Assistant — System Automation & Multi-Task Execution" }
     ]
   },
   {
+    id: "toya-water",
     name: "TOYA – Water Delivery Application",
-    short_desc: "An on-demand water delivery logistics ecosystem comprising dedicated customer and driver mobile applications with real-time dispatch, location tracking, and OTP-verified delivery.",
-    status: "MOBILE SUITE",
-    version: "v1.2.0",
+    category: "Full-Stack / Mobile Application Development",
+    architecture_type: "Dual-Client On-Demand Mobile Logistics Suite",
+    short_desc: "A water tanker delivery platform designed around separate customer and driver applications.",
+    status: "MOBILE SUITE v1.2.0",
     github: "",
     live_demo: "",
-    tech_stack: ["React Native", "Node.js", "Python", "PostgreSQL", "Geolocation APIs"],
+    problem_statement: "Water tanker delivery logistics in semi-urban and urban communities suffer from manual phone dispatching, zero delivery route visibility, unverified order handoffs, and cash reconciliation disputes.",
+    project_objective: "Build an on-demand water logistics mobile ecosystem featuring synchronized customer and driver applications, real-time route tracking, OTP-secured order handoffs, and digital payment reconciliation.",
+    technical_architecture: "Cross-platform mobile applications built with React Native for customers and drivers, backed by a RESTful backend API (Node.js/Python) and PostgreSQL database. Integrates live Geolocation services and SMS/OTP verification gateways.",
+    tech_categorized: {
+      backend: ["Node.js / Python", "RESTful Architecture", "Order State Machine"],
+      frontend: ["React Native", "TypeScript", "Customer App", "Driver App"],
+      ai_ml: ["Route Optimization Algorithms", "Demand Estimation"],
+      database_apis: ["PostgreSQL", "Geolocation APIs", "OTP Security Gateway"],
+      tools: ["Git", "GitHub", "Expo", "Postman"]
+    },
+    tech_stack: ["React Native", "Node.js", "Python", "PostgreSQL", "Geolocation APIs", "REST APIs"],
     key_capabilities: [
-      "Customer and driver mobile applications with dedicated user workflows",
-      "Real-time order placement and instant driver acceptance queue",
+      "Customer and driver dedicated mobile workflows",
+      "Instant order placement and driver acceptance queue",
       "Location-based delivery tracking with live route updates",
-      "OTP-based delivery confirmation for secure, verified order handoffs",
-      "End-to-end payment workflow and automated order status management"
+      "OTP-based delivery confirmation for secure handoffs",
+      "End-to-end payment workflow and automated status management",
+      "Administrative driver approval and fleet verification [Planned Module]"
+    ],
+    implementation_details: [
+      "Engineered the Customer application for selecting tanker volume, setting pinpoint delivery coordinates, and choosing delivery windows.",
+      "Built the Driver application with real-time dispatch alerts, acceptance/rejection queues, and turn-by-turn routing.",
+      "Integrated live geolocation tracking to provide customer users with real-time tanker arrival estimates.",
+      "Designed an OTP-verified delivery handshake protocol requiring driver entry of customer-generated codes to complete deliveries.",
+      "Configured automated order state transitions (Requested -> Accepted -> Dispatched -> Arrived -> Verified -> Paid)."
+    ],
+    challenges_solutions: [
+      {
+        challenge: "Maintaining reliable order delivery confirmation in areas with intermittent mobile cellular connectivity.",
+        solution: "Engineered an offline-first OTP cryptographic verification token that allows validation by the driver app even during momentary network dropouts."
+      },
+      {
+        challenge: "Managing race conditions when multiple tanker drivers attempt to accept the same high-priority delivery order simultaneously.",
+        solution: "Implemented atomic database transactions and row-level locking in PostgreSQL with instantaneous state broadcast."
+      }
     ],
     media: [
       { type: "placeholder", title: "TOYA Logistics Workflow", caption: "Customer & Driver Mobile Architecture with Real-Time Geolocation & OTP Handoff [Screenshots Coming Soon]" }
@@ -734,6 +857,170 @@ window.downloadCert = function (pdfPath, filename) {
 };
 
 /* --------------------------------------------------------------------------
+   Project Case Study & In-Depth Details Modal
+   -------------------------------------------------------------------------- */
+window.openProjectDetails = function (projectIndex) {
+  const p = PROJECTS_DATA[projectIndex];
+  if (!p) return;
+
+  const modal = document.getElementById('project-details-modal');
+  const catEl = document.getElementById('details-modal-cat');
+  const titleEl = document.getElementById('details-modal-title');
+  const bodyEl = document.getElementById('details-modal-body');
+
+  if (!modal || !bodyEl) return;
+
+  if (catEl) catEl.textContent = p.category || 'Engineering Case Study';
+  if (titleEl) titleEl.textContent = p.name;
+
+  let techCategorizedHTML = '';
+  if (p.tech_categorized) {
+    const groups = [
+      { key: 'ai_ml', title: 'AI & Machine Learning' },
+      { key: 'backend', title: 'Backend & Server' },
+      { key: 'frontend', title: 'Frontend & Mobile' },
+      { key: 'database_apis', title: 'Database & APIs' },
+      { key: 'tools', title: 'Tools & DevOps' }
+    ];
+    const groupItems = groups
+      .filter(g => p.tech_categorized[g.key] && p.tech_categorized[g.key].length > 0)
+      .map(g => `
+        <div class="details-tech-group">
+          <span class="details-tech-group-title">${g.title}</span>
+          <div class="details-tech-chips">
+            ${p.tech_categorized[g.key].map(t => `<span class="tech-chip">${t}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    techCategorizedHTML = `<div class="details-tech-grid">${groupItems}</div>`;
+  }
+
+  let implHTML = '';
+  if (p.implementation_details && p.implementation_details.length > 0) {
+    implHTML = `
+      <div class="details-section-card">
+        <h4 class="details-section-title"><i class="fa-solid fa-code-merge"></i> Implementation &amp; Pipeline Flow</h4>
+        <ul class="project-features-list">
+          ${p.implementation_details.map(d => `<li><i class="fa-solid fa-circle-check"></i> <span>${d}</span></li>`).join('')}
+        </ul>
+      </div>
+    `;
+  }
+
+  let challengesHTML = '';
+  if (p.challenges_solutions && p.challenges_solutions.length > 0) {
+    challengesHTML = `
+      <div class="details-section-card">
+        <h4 class="details-section-title"><i class="fa-solid fa-shield-halved"></i> Engineering Challenges &amp; Applied Solutions</h4>
+        ${p.challenges_solutions.map(cs => `
+          <div class="details-challenge-pair">
+            <div class="challenge-side">
+              <h5><i class="fa-solid fa-triangle-exclamation"></i> TECHNICAL CHALLENGE</h5>
+              <p>${cs.challenge}</p>
+            </div>
+            <div class="solution-side">
+              <h5><i class="fa-solid fa-circle-check"></i> ENGINEERING SOLUTION</h5>
+              <p>${cs.solution}</p>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  let galleryStripHTML = '';
+  if (p.media && p.media.length > 0 && p.media[0].type !== 'placeholder') {
+    galleryStripHTML = `
+      <div class="details-section-card">
+        <h4 class="details-section-title"><i class="fa-solid fa-images"></i> Interface &amp; Demonstration Previews (Click to Expand)</h4>
+        <div class="details-gallery-strip">
+          ${p.media.map((m, mIdx) => `
+            <div class="details-gallery-item" onclick="closeProjectDetails(); openProjectGallery(${projectIndex}); goToGallerySlide(${mIdx});" title="${m.caption || p.name}">
+              ${m.type === 'video' ? `
+                <div class="video-play-tag"><i class="fa-solid fa-play"></i></div>
+                <img src="${p.media.find(x => x.type === 'image')?.src || 'Screenshots/AI Navigation/Navigator/WhatsApp Image 2026-07-17 at 4.48.12 PM.jpeg'}" alt="${m.caption}">
+              ` : `
+                <img src="${m.src}" alt="${m.caption || p.name}">
+              `}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  const githubBtn = p.github ? `
+    <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="btn-premium-primary">
+      <i class="fa-brands fa-github"></i> View GitHub Repository
+    </a>
+  ` : `
+    <span class="btn-placeholder-chip"><i class="fa-brands fa-github"></i> [GitHub: Link Pending]</span>
+  `;
+
+  const demoBtn = (p.media && p.media.length > 0 && p.media[0].type !== 'placeholder') ? `
+    <button type="button" class="btn-premium-secondary" onclick="closeProjectDetails(); openProjectGallery(${projectIndex});">
+      <i class="fa-solid fa-photo-film"></i> Open Screenshots / Video Gallery
+    </button>
+  ` : `
+    <span class="btn-placeholder-chip"><i class="fa-solid fa-clock"></i> [Live Demo: Link Pending]</span>
+  `;
+
+  bodyEl.innerHTML = `
+    <div class="details-quick-specs">
+      <div class="spec-item">
+        <span class="spec-item-lbl">Domain Category</span>
+        <span class="spec-item-val" style="color: var(--accent-cyan);">${p.category}</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-item-lbl">Release Status</span>
+        <span class="spec-item-val">${p.status || 'Active'}</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-item-lbl">Architecture</span>
+        <span class="spec-item-val">${p.architecture_type || 'Distributed / Modular'}</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-item-lbl">Role</span>
+        <span class="spec-item-val">Lead Architect &amp; Developer</span>
+      </div>
+    </div>
+
+    <div class="details-section-card">
+      <h4 class="details-section-title"><i class="fa-solid fa-bullseye"></i> Problem Statement &amp; Objective</h4>
+      <p class="details-section-p" style="margin-bottom: 12px;"><strong>Problem:</strong> ${p.problem_statement}</p>
+      <p class="details-section-p"><strong>Objective:</strong> ${p.project_objective}</p>
+    </div>
+
+    <div class="details-section-card">
+      <h4 class="details-section-title"><i class="fa-solid fa-network-wired"></i> Technical Architecture</h4>
+      <p class="details-section-p">${p.technical_architecture}</p>
+      ${techCategorizedHTML}
+    </div>
+
+    ${implHTML}
+    ${challengesHTML}
+    ${galleryStripHTML}
+
+    <div class="details-actions-bar">
+      ${githubBtn}
+      ${demoBtn}
+      <button type="button" class="btn-premium-outline" onclick="closeProjectDetails()" style="margin-left: auto;">
+        Close Case Study
+      </button>
+    </div>
+  `;
+
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+};
+
+window.closeProjectDetails = function () {
+  const modal = document.getElementById('project-details-modal');
+  if (modal) modal.classList.remove('active');
+  document.body.style.overflow = '';
+};
+
+/* --------------------------------------------------------------------------
    Project Media Gallery Lightbox (Showcases Screenshots & Video Demos)
    -------------------------------------------------------------------------- */
 let currentGalleryProject = null;
@@ -828,6 +1115,11 @@ function renderGallerySlide() {
 
 // Global Keyboard Navigation for Lightbox & Modals
 document.addEventListener('keydown', (e) => {
+  const detailsModal = document.getElementById('project-details-modal');
+  if (detailsModal && detailsModal.classList.contains('active')) {
+    if (e.key === 'Escape') closeProjectDetails();
+    return;
+  }
   const galleryModal = document.getElementById('project-gallery-modal');
   if (galleryModal && galleryModal.classList.contains('active')) {
     if (e.key === 'Escape') closeProjectGallery();
@@ -838,6 +1130,11 @@ document.addEventListener('keydown', (e) => {
   const certM = document.getElementById('cert-modal');
   if (certM && certM.classList.contains('active')) {
     if (e.key === 'Escape') closeCert();
+    return;
+  }
+  const contactM = document.getElementById('contact-modal');
+  if (contactM && contactM.classList.contains('active')) {
+    if (e.key === 'Escape') closeContactModal();
   }
 });
 
