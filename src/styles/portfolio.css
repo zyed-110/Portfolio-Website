@@ -142,7 +142,11 @@ html::-webkit-scrollbar-button {
   backdrop-filter: url(#real-liquid-glass) saturate(140%) contrast(1.06) brightness(1.04);
   -webkit-backdrop-filter: url(#real-liquid-glass) saturate(140%) contrast(1.06) brightness(1.04);
   box-shadow: var(--glass-shadow);
-  transition: width 0.32s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s, box-shadow 0.3s;
+  transition:
+    width 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+    right 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+    background 0.3s,
+    box-shadow 0.3s;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -892,6 +896,16 @@ html::-webkit-scrollbar-button {
     margin-left: 0;
     margin-right: 16px;
   }
+  .quad-card1.is-shifted,
+  .quad-card3.is-shifted {
+    right: 264px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .quad-up:has(.quad-card2:hover) .quad-card1,
+    .quad-down:has(.quad-card4:hover) .quad-card3 {
+      right: 264px;
+    }
+  }
 }
 
 /* Bottom Hud Bar */
@@ -1381,15 +1395,12 @@ html::-webkit-scrollbar-button {
 .hcard {
   flex: none;
   width: min(520px, 36vw);
-  max-height: var(--ht-room);
   display: flex;
   flex-direction: column;
   border-radius: 8px;
   background: var(--surface);
   border: 1px solid var(--line);
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  overflow: hidden;
 }
 .hcard__fig {
   position: relative;
@@ -1575,10 +1586,10 @@ html::-webkit-scrollbar-button {
 .crow__trigger {
   width: 100%;
   display: grid;
-  grid-template-columns: 104px minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 16px;
   align-items: center;
-  padding: 16px;
+  padding: 20px 22px;
   text-align: left;
   color: inherit;
 }
@@ -3559,7 +3570,7 @@ html::-webkit-scrollbar-button {
   }
   .htrack .rcard {
     width: min(400px, 46vw);
-    overflow-y: auto;
+    overflow: hidden;
   }
   .story__grid,
   .work__featured {
@@ -3666,9 +3677,9 @@ html::-webkit-scrollbar-button {
     box-shadow: 10px 10px 22px #20080c, -10px -10px 22px #4a1820;
   }
   .crow__trigger {
-    grid-template-columns: 76px minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 12px;
-    padding: 12px;
+    padding: 16px;
   }
   .crow__thumb {
     width: 76px;
@@ -3748,6 +3759,9 @@ html::-webkit-scrollbar-button {
     margin-right: calc(var(--gutter) * -1);
     padding: 22px var(--gutter) 28px !important;
     overflow-x: auto;
+    touch-action: pan-x pan-y;
+    overscroll-behavior-x: contain;
+    overscroll-behavior-y: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
   }
@@ -3780,6 +3794,8 @@ html::-webkit-scrollbar-button {
   .htrack .rcard {
     max-height: none;
     min-height: 0;
+    overflow: hidden;
+    overscroll-behavior: auto;
   }
   .hphoto {
     height: auto;

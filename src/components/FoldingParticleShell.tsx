@@ -733,7 +733,7 @@ export function FoldingParticleShell({
         gl.uniform1f(speckU.uRadius, R);
         gl.uniform1f(speckU.uGap, clamp(num(adv.gap, 60) / 100, 0, 1));
         gl.uniform2f(speckU.uMouse, mx, my);
-        gl.uniform1f(speckU.uHover, hover);
+        gl.uniform1f(speckU.uHover, hover * 0.5);
         gl.uniform1f(speckU.uHalo, 0.2);
         gl.uniform1f(speckU.uAdditive, additive);
         gl.bindVertexArray(speckVao);

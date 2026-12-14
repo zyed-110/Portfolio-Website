@@ -196,9 +196,6 @@ export function InternshipsSection({
       >
         {INTERNSHIPS.map((item) => (
           <article key={item.num} className="hcard icard">
-            <figure className="hcard__fig" data-imgfx="true" data-rv="true">
-              <img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" />
-            </figure>
             <div className="hcard__body">
               <p className="hcard__num">
                 {item.num} · {item.when} · {item.where}
@@ -277,9 +274,6 @@ export function SystemsSpotlightSection({
                   onOpenProject(sys.projectIndex, e.currentTarget.closest(".crow") as HTMLElement);
                 }}
               >
-                <figure className="crow__thumb">
-                  <img src={sys.image} alt={sys.imageAlt} loading="lazy" decoding="async" />
-                </figure>
                 <div className="crow__top">
                   <div className="crow__meta">
                     <span className="crow__role">{sys.role}</span>

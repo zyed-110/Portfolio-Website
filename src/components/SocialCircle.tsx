@@ -42,7 +42,7 @@ export function SocialCircle() {
         <div className="quad-up">
           <button
             type="button"
-            className={`quad-card1${expandedCard === "instagram" ? " is-expanded" : ""}`}
+            className={`quad-card1${expandedCard === "instagram" ? " is-expanded" : ""}${expandedCard === "linkedin" ? " is-shifted" : ""}`}
             aria-label="Instagram"
             aria-expanded={expandedCard === "instagram"}
             onClick={() => handleTap("instagram", PROFILE.instagram)}
@@ -86,7 +86,7 @@ export function SocialCircle() {
         <div className="quad-down">
           <button
             type="button"
-            className={`quad-card3${expandedCard === "github" ? " is-expanded" : ""}`}
+            className={`quad-card3${expandedCard === "github" ? " is-expanded" : ""}${expandedCard === "naukri" ? " is-shifted" : ""}`}
             aria-label="GitHub"
             aria-expanded={expandedCard === "github"}
             onClick={() => handleTap("github", PROFILE.github)}
