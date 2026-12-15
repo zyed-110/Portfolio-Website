@@ -436,7 +436,6 @@ export function getSavedTheme(): { id: string; customHex: string } {
 }
 
 export function initTheme() {
-  const saved = getSavedTheme();
-  applyTheme(saved.id, saved.customHex, false);
-  return saved;
+  applyTheme("obsidian", undefined, false);
+  return { id: "obsidian", customHex: "#94A3B8" };
 }

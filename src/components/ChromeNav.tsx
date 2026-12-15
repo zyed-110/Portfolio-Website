@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { PROFILE } from "../data/portfolio";
 import { sfx } from "../lib/sound";
-import { THEME_PRESETS, applyTheme, getSavedTheme } from "../lib/theme";
 import { SocialCircle } from "./SocialCircle";
 
 interface ChromeNavProps {
@@ -56,17 +55,6 @@ function NavIcon({ name }: { name: string }) {
       </svg>
     );
   }
-  if (name === "theme") {
-    return (
-      <svg className="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
-        <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
-        <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
-        <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
-        <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
-      </svg>
-    );
-  }
   return (
     <svg className="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <rect x="2" y="4" width="20" height="16" rx="2" />
@@ -80,44 +68,12 @@ export function ChromeNav({
 }: ChromeNavProps) {
   const [scrolled, setScrolled] = useState(false);
   const [expanded, setExpanded] = useState(false);
-  const [themeOpen, setThemeOpen] = useState(false);
-  const [themeState, setThemeState] = useState(() => getSavedTheme());
-  const navContainerRef = useRef<HTMLDivElement>(null);
   const ribbonRef = useRef<HTMLDivElement>(null);
   const lensRef = useRef<HTMLSpanElement>(null);
   const itemRefs = useRef<Record<string, HTMLElement | null>>({});
   const lastLensKeyRef = useRef<string>("");
   const [activeId, setActiveId] = useState("top");
   const [istTime, setIstTime] = useState("--:--:-- --");
-
-  useEffect(() => {
-    if (!themeOpen) return;
-    const onOutside = (e: PointerEvent) => {
-      if (navContainerRef.current && !navContainerRef.current.contains(e.target as Node)) {
-        setThemeOpen(false);
-      }
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setThemeOpen(false);
-    };
-    document.addEventListener("pointerdown", onOutside, { passive: true });
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("pointerdown", onOutside);
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [themeOpen]);
-
-  const selectPreset = (id: string) => {
-    sfx.pop();
-    applyTheme(id);
-    setThemeState((prev) => ({ ...prev, id }));
-  };
-
-  const selectCustomColor = (hex: string) => {
-    applyTheme("custom", hex);
-    setThemeState({ id: "custom", customHex: hex });
-  };
 
   useEffect(() => {
     const updateClock = () => {
@@ -193,7 +149,7 @@ export function ChromeNav({
     };
   }, []);
 
-  const lensTarget = themeOpen ? "theme" : activeId;
+  const lensTarget = activeId;
 
   useEffect(() => {
     const pill = ribbonRef.current;
@@ -261,7 +217,7 @@ export function ChromeNav({
 
       {/* Top Navigation Ribbon */}
       <nav className={`navbar${scrolled ? " scrolled" : ""}`} id="navbar" aria-label="Primary">
-        <div className="nav-container" ref={navContainerRef}>
+        <div className="nav-container">
           <div
             ref={ribbonRef}
             className={`ribbon-pill${expanded ? " expanded" : ""}`}
@@ -311,31 +267,11 @@ export function ChromeNav({
                   onClick={() => {
                     sfx.pop();
                     setExpanded(false);
-                    setThemeOpen(false);
                     onOpenResume();
                   }}
                 >
                   <NavIcon name="resume" />
                   <span className="nav-link-text">Résumé</span>
-                </button>
-              </li>
-              <li>
-                <button
-                  ref={(el) => {
-                    itemRefs.current["theme"] = el;
-                  }}
-                  type="button"
-                  className={`nav-anim-btn${themeOpen ? " active" : ""}`}
-                  aria-label="Theme color"
-                  aria-expanded={themeOpen}
-                  onClick={() => {
-                    sfx.tick();
-                    setExpanded(false);
-                    setThemeOpen((v) => !v);
-                  }}
-                >
-                  <NavIcon name="theme" />
-                  <span className="nav-link-text">Theme</span>
                 </button>
               </li>
             </ul>
@@ -347,7 +283,6 @@ export function ChromeNav({
               aria-expanded={expanded}
               onClick={() => {
                 sfx.pop();
-                setThemeOpen(false);
                 setExpanded((v) => !v);
               }}
             >
@@ -365,67 +300,6 @@ export function ChromeNav({
                 </>
               )}
             </button>
-          </div>
-
-          <div
-            className={`theme-panel${themeOpen ? " is-open" : ""}`}
-            role="dialog"
-            aria-label="Choose theme color"
-            aria-hidden={!themeOpen}
-          >
-            <div className="theme-panel__head">
-              <span className="theme-panel__title">Theme Color</span>
-              <button
-                type="button"
-                className="theme-panel__close"
-                aria-label="Close theme picker"
-                tabIndex={themeOpen ? 0 : -1}
-                onClick={() => {
-                  sfx.tick();
-                  setThemeOpen(false);
-                }}
-              >
-                ×
-              </button>
-            </div>
-
-            <div className="theme-panel__swatches">
-              {THEME_PRESETS.map((preset) => (
-                <button
-                  key={preset.id}
-                  type="button"
-                  tabIndex={themeOpen ? 0 : -1}
-                  className={`theme-swatch${themeState.id === preset.id ? " is-active" : ""}`}
-                  onClick={() => selectPreset(preset.id)}
-                >
-                  <span
-                    className="theme-swatch__dot"
-                    style={{ background: `linear-gradient(135deg, ${preset.swatch} 0%, ${preset.swatchB} 100%)` }}
-                    aria-hidden="true"
-                  />
-                  <span>{preset.label}</span>
-                </button>
-              ))}
-
-              <label
-                className={`theme-swatch theme-swatch--custom${themeState.id === "custom" ? " is-active" : ""}`}
-              >
-                <span
-                  className="theme-swatch__dot"
-                  style={{ background: themeState.customHex }}
-                  aria-hidden="true"
-                />
-                <span>Custom</span>
-                <input
-                  type="color"
-                  className="theme-swatch__input"
-                  value={themeState.customHex}
-                  tabIndex={themeOpen ? 0 : -1}
-                  aria-label="Pick custom accent color"
-                  onChange={(e) => selectCustomColor(e.target.value)}
-                />
-              </label>
-            </div>
           </div>
         </div>
       </nav>
