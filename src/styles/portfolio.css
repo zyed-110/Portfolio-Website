@@ -793,14 +793,27 @@ html::-webkit-scrollbar-button {
   display: none;
   align-items: center;
   justify-content: center;
-  width: 34px;
+  gap: 6px;
   height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.12);
+  font-family: var(--font-m);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   cursor: pointer;
   color: #ffffff;
-  transition: transform 0.3s ease;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.menu-toggle:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.7);
 }
 .ribbon-pill.expanded .menu-toggle {
-  transform: rotate(180deg);
+  width: 34px;
+  padding: 0;
 }
 
 /* Theme Picker Popover (3D Liquid Glass) */
@@ -969,9 +982,10 @@ html::-webkit-scrollbar-button {
   .ribbon-pill {
     flex-wrap: wrap;
     justify-content: space-between;
+    align-items: center;
     max-width: calc(100vw - 126px);
     border-radius: 24px;
-    padding: 6px 12px;
+    padding: 6px 10px;
     column-gap: 8px;
     row-gap: 0;
     transition:
@@ -981,10 +995,12 @@ html::-webkit-scrollbar-button {
       box-shadow 0.35s ease;
   }
   .ribbon-pill.expanded {
+    min-width: min(240px, calc(100vw - 126px));
     row-gap: 8px;
     padding-bottom: 12px;
   }
   .nav-links {
+    order: 3;
     display: flex;
     width: 100%;
     flex-direction: column;
@@ -1030,15 +1046,19 @@ html::-webkit-scrollbar-button {
     padding: 0 14px;
   }
   .menu-toggle {
-    display: flex;
+    order: 2;
+    display: inline-flex;
+    margin-left: auto;
   }
   .logo {
     display: none;
   }
   .nav-current {
+    order: 1;
     display: inline-flex;
     align-items: center;
-    padding: 4px 10px;
+    height: 34px;
+    padding: 0 12px;
     border-radius: 999px;
     border: 1px solid rgba(255, 255, 255, 0.42);
     background: rgba(255, 255, 255, 0.1);
@@ -1048,9 +1068,6 @@ html::-webkit-scrollbar-button {
     text-transform: uppercase;
     color: #ffffff;
     white-space: nowrap;
-  }
-  .ribbon-pill.expanded .nav-current {
-    display: none;
   }
 }
 @media (max-width: 991px) {

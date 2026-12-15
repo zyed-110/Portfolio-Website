@@ -268,7 +268,7 @@ export function ChromeNav({
             <button
               type="button"
               className="menu-toggle"
-              aria-label="Toggle navigation menu"
+              aria-label={expanded ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={expanded}
               onClick={() => {
                 sfx.pop();
@@ -276,9 +276,19 @@ export function ChromeNav({
                 setExpanded((v) => !v);
               }}
             >
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
+              {expanded ? (
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              ) : (
+                <>
+                  <span className="menu-toggle__label">Menu</span>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </>
+              )}
             </button>
           </div>
 

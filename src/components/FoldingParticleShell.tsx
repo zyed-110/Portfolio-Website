@@ -23,7 +23,7 @@ const ADVANCED_DEFAULTS = {
   pointSize: 77,
   halo: 61,
   shed: 66,
-  speckCount: 4700,
+  speckCount: 2350,
   speckBright: 67,
   speckSize: 93,
   bands: 77,
