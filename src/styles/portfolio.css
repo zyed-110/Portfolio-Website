@@ -1053,21 +1053,16 @@ html::-webkit-scrollbar-button {
   .logo {
     display: none;
   }
-  .nav-current {
-    order: 1;
-    display: inline-flex;
-    align-items: center;
-    height: 34px;
-    padding: 0 12px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.42);
-    background: rgba(255, 255, 255, 0.1);
-    font-family: var(--font-m);
-    font-size: 11px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: #ffffff;
-    white-space: nowrap;
+}
+@media (max-width: 1180px), (hover: none), (pointer: coarse) {
+  .quad-card1,
+  .quad-card2,
+  .quad-card3,
+  .quad-card4,
+  .ribbon-pill,
+  .theme-panel {
+    backdrop-filter: blur(14px) saturate(145%) contrast(1.06) brightness(1.04);
+    -webkit-backdrop-filter: blur(14px) saturate(145%) contrast(1.06) brightness(1.04);
   }
 }
 @media (max-width: 991px) {

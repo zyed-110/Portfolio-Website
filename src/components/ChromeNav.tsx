@@ -83,8 +83,8 @@ export function ChromeNav({
   const [themeOpen, setThemeOpen] = useState(false);
   const [themeState, setThemeState] = useState(() => getSavedTheme());
   const navContainerRef = useRef<HTMLDivElement>(null);
+  const ribbonRef = useRef<HTMLDivElement>(null);
   const [activeId, setActiveId] = useState("top");
-  const [scrollProg, setScrollProg] = useState(0);
   const [istTime, setIstTime] = useState("--:--:-- --");
 
   useEffect(() => {
@@ -139,21 +139,27 @@ export function ChromeNav({
 
   useEffect(() => {
     let raf = 0;
+    let lastSp = "";
     const update = () => {
       raf = 0;
       const y = window.scrollY;
-      setScrolled(y > 40);
+      const isScrolled = y > 40;
+      setScrolled((prev) => (prev === isScrolled ? prev : isScrolled));
 
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      setScrollProg(Math.min(1, Math.max(0, y / maxScroll)));
+      const sp = Math.min(1, Math.max(0, y / maxScroll)).toFixed(4);
+      if (ribbonRef.current && sp !== lastSp) {
+        lastSp = sp;
+        ribbonRef.current.style.setProperty("--sp", sp);
+      }
 
       if (y < Math.max(120, window.innerHeight * 0.35)) {
-        setActiveId("top");
+        setActiveId((prev) => (prev === "top" ? prev : "top"));
         return;
       }
 
       if (window.innerHeight + y >= document.documentElement.scrollHeight - 36) {
-        setActiveId("contact");
+        setActiveId((prev) => (prev === "contact" ? prev : "contact"));
         return;
       }
 
@@ -169,7 +175,7 @@ export function ChromeNav({
           current = item.id;
         }
       }
-      setActiveId(current);
+      setActiveId((prev) => (prev === current ? prev : current));
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -184,8 +190,6 @@ export function ChromeNav({
     };
   }, []);
 
-  const activeLabel = RIBBON_ITEMS.find((item) => item.id === activeId)?.label ?? "Top";
-
   return (
     <>
       <a className="skip-link" href="#main">
@@ -196,8 +200,8 @@ export function ChromeNav({
       <nav className={`navbar${scrolled ? " scrolled" : ""}`} id="navbar" aria-label="Primary">
         <div className="nav-container" ref={navContainerRef}>
           <div
+            ref={ribbonRef}
             className={`ribbon-pill${expanded ? " expanded" : ""}`}
-            style={{ "--sp": scrollProg.toFixed(4) } as React.CSSProperties}
           >
             <a
               href="#top"
@@ -209,10 +213,6 @@ export function ChromeNav({
               <span className="logo-name">{PROFILE.shortName}</span>
               <span className="logo-symbol">]</span>
             </a>
-
-            <span className="nav-current" aria-hidden="true">
-              {activeLabel}
-            </span>
 
             <ul className="nav-links">
               {RIBBON_ITEMS.map((item) => (

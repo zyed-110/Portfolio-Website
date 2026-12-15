@@ -23,7 +23,7 @@ const ADVANCED_DEFAULTS = {
   pointSize: 77,
   halo: 61,
   shed: 66,
-  speckCount: 2350,
+  speckCount: 1175,
   speckBright: 67,
   speckSize: 93,
   bands: 77,
@@ -647,7 +647,8 @@ export function FoldingParticleShell({
       t += dt * rate;
       const ts = t % 3600;
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const isMobile = cssW < 810;
+      const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 2);
       const W = Math.max(1, Math.round(cssW * dpr));
       const H = Math.max(1, Math.round(cssH * dpr));
       if (canvas.width !== W || canvas.height !== H) {
@@ -691,7 +692,6 @@ export function FoldingParticleShell({
       const hs = (eased.over * Math.max(0, num(adv.hover, 50))) / 50;
       const hover = hs * (1 + 0.8 * eased.down);
 
-      const isMobile = cssW < 810;
       const sc = Math.max(0.1, num(L.scale, 100) / 100) * (isMobile ? 0.9 : 1.15);
       const baseCx = (W * (isMobile ? 50 : 73)) / 100;
       const baseCy = (H * (isMobile ? 28 : 50)) / 100;
@@ -711,8 +711,12 @@ export function FoldingParticleShell({
       const orbFade = mode === "orb" ? clamp(1 - Math.max(0, dockP - 0.55) / 0.45, 0, 1) : 1;
 
       const dens = Math.max(0, num(L.density, 70)) / 70;
-      const shellN = wantOrb ? clamp(Math.round(num(adv.shellCount, 32500) * dens), 0, MAX_SHELL) : 0;
-      const speckN = wantSpecks ? clamp(Math.round(num(adv.speckCount, 4700) * dens), 0, MAX_SPECKS) : 0;
+      const shellN = wantOrb
+        ? clamp(Math.round(num(adv.shellCount, 32500) * dens * (isMobile ? 0.5 : 1)), 0, MAX_SHELL)
+        : 0;
+      const speckN = wantSpecks
+        ? clamp(Math.round(num(adv.speckCount, 1175) * dens * (isMobile ? 0.75 : 1)), 0, MAX_SPECKS)
+        : 0;
       const trailN = wantOrb ? clamp(Math.round(num(adv.trailCount, 30)), 0, MAX_TRAIL) : 0;
 
       const breath = Math.max(1, num(adv.breathSec, 57));
