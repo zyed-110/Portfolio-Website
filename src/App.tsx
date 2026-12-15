@@ -25,6 +25,8 @@ import {
   ResumeModal,
 } from "./components/ModalsAndFooter";
 import { Preloader } from "./components/Preloader";
+import ClickSpark from "./components/reactbits/ClickSpark";
+import { useThemeColors } from "./lib/theme";
 
 const BuildTunnel = lazy(() =>
   import("./components/BuildTunnel").then((m) => ({ default: m.BuildTunnel }))
@@ -34,6 +36,7 @@ const WorkAndOrbSection = lazy(() =>
 );
 
 export function App() {
+  const themeColors = useThemeColors();
   const [ready, setReady] = useState(false);
   const [activeProject, setActiveProject] = useState<{
     index: number;
@@ -62,7 +65,15 @@ export function App() {
   const handleCloseCert = useCallback(() => setActiveCert(null), []);
 
   return (
-    <div className="site">
+    <ClickSpark
+      sparkColor={[themeColors.ink, themeColors.emberDeep, themeColors.ember2]}
+      sparkSize={11}
+      sparkRadius={22}
+      sparkCount={8}
+      duration={440}
+      easing="ease-out"
+    >
+      <div className="site">
       <svg aria-hidden="true" width="0" height="0" style={{ position: "absolute", pointerEvents: "none" }}>
         <defs>
           <filter
@@ -143,7 +154,8 @@ export function App() {
       />
       <CertModal cert={activeCert} onClose={handleCloseCert} />
       <ContactModal open={contactOpen} onClose={handleCloseContact} />
-    </div>
+      </div>
+    </ClickSpark>
   );
 }
 

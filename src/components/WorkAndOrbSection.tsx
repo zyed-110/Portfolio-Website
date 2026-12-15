@@ -2,7 +2,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { PROFILE, PROJECTS, REPO_KEYCAPS, RepoKeycap } from "../data/portfolio";
 import { sfx } from "../lib/sound";
+import { useThemeColors } from "../lib/theme";
 import { ArrowDiagonal, MagneticCta, SplitHeadline } from "./EffectsPrimitives";
+import DecryptedText from "./reactbits/DecryptedText";
+import Magnet from "./reactbits/Magnet";
+import ShinyText from "./reactbits/ShinyText";
+import SpotlightCard from "./reactbits/SpotlightCard";
 
 function KeycapOrbCanvas({
   items,
@@ -375,6 +380,7 @@ export function WorkAndOrbSection({
 }: {
   onOpenProject: (idx: number, originEl?: HTMLElement | null) => void;
 }) {
+  const themeColors = useThemeColors();
   const [activeRepo, setActiveRepo] = useState<RepoKeycap>(REPO_KEYCAPS[0]);
 
   const handleHover = useCallback((item: RepoKeycap) => {
@@ -410,7 +416,12 @@ export function WorkAndOrbSection({
       <div className="wrap">
         <div className="work__top">
           <p className="eyebrow rv" data-rv="true">
-            Projects
+            <ShinyText
+              text="Projects"
+              speed={3.2}
+              color={themeColors.fg2}
+              shineColor={themeColors.ink}
+            />
           </p>
           <SplitHeadline
             id="work-title"
@@ -437,39 +448,54 @@ export function WorkAndOrbSection({
               className="fcardp"
               style={{ "--d": `${idx * 0.06}s` } as React.CSSProperties}
             >
-              <button
-                aria-label={`${proj.name}: open expanded view`}
-                className="fcardp__hit"
-                type="button"
-                onClick={(e) => {
-                  sfx.pop();
-                  onOpenProject(idx, e.currentTarget.closest(".fcardp") as HTMLElement);
-                }}
+              <SpotlightCard
+                className="fcardp__spot !p-0 !rounded-[16px]"
+                spotlightColor={themeColors.ember2}
+                intensity={0.2}
+                borderGlow={0.75}
+                spotlightSize={300}
+                style={
+                  {
+                    "--spotlight-card-surface": "var(--surface)",
+                    "--spotlight-card-border": "var(--line)",
+                    "--spotlight-card-shadow": "0 20px 48px -28px rgba(0, 0, 0, 0.55)",
+                  } as React.CSSProperties
+                }
               >
-                <figure className="pcard__media">
-                  {proj.image ? (
-                    <img src={proj.image} alt={proj.name} loading="lazy" decoding="async" />
-                  ) : (
-                    <div aria-hidden="true" className="pcover">
-                      <span className="pcover__kind">{proj.kind}</span>
-                      <span className="pcover__stat">{proj.coverStat}</span>
-                      <span className="pcover__label">{proj.coverLabel}</span>
-                    </div>
-                  )}
-                </figure>
-                <div className="pcard__headrow">
-                  <span className="pcard__kicker">
-                    <span className="pcard__kind">{proj.kind}</span>
+                <button
+                  aria-label={`${proj.name}: open expanded view`}
+                  className="fcardp__hit"
+                  type="button"
+                  onClick={(e) => {
+                    sfx.pop();
+                    onOpenProject(idx, e.currentTarget.closest(".fcardp") as HTMLElement);
+                  }}
+                >
+                  <figure className="pcard__media">
+                    {proj.image ? (
+                      <img src={proj.image} alt={proj.name} loading="lazy" decoding="async" />
+                    ) : (
+                      <div aria-hidden="true" className="pcover">
+                        <span className="pcover__kind">{proj.kind}</span>
+                        <span className="pcover__stat">{proj.coverStat}</span>
+                        <span className="pcover__label">{proj.coverLabel}</span>
+                      </div>
+                    )}
+                  </figure>
+                  <div className="pcard__headrow">
+                    <span className="pcard__kicker">
+                      <span className="pcard__kind">{proj.kind}</span>
+                    </span>
+                    <span className="crow__toggle" aria-hidden="true">
+                      ↗
+                    </span>
+                  </div>
+                  <span className="pcard__title">
+                    {proj.name}
+                    <span className="pcard__headline">{proj.headline}</span>
                   </span>
-                  <span className="crow__toggle" aria-hidden="true">
-                    ↗
-                  </span>
-                </div>
-                <span className="pcard__title">
-                  {proj.name}
-                  <span className="pcard__headline">{proj.headline}</span>
-                </span>
-              </button>
+                </button>
+              </SpotlightCard>
             </li>
           ))}
         </ol>
@@ -486,7 +512,14 @@ export function WorkAndOrbSection({
           </div>
 
           <div>
-            <p className="korb__eyebrow">github.com/{PROFILE.handle}</p>
+            <p className="korb__eyebrow">
+              <DecryptedText
+                text={`github.com/${PROFILE.handle}`}
+                animateOn="inViewHover"
+                speed={32}
+                sequential
+              />
+            </p>
             <h3 className="korb__title">A codebase built one system at a time.</h3>
             <p className="korb__text">
               Every keycap on the orb is a public repository or core architecture module — dark keys
@@ -600,7 +633,9 @@ export function WorkAndOrbSection({
         </div>
 
         <div style={{ marginTop: "56px" }}>
-          <MagneticCta href={PROFILE.github} label="15+ builds on GitHub" width={300} />
+          <Magnet padding={28} magnetStrength={6} scale={1.02}>
+            <MagneticCta href={PROFILE.github} label="15+ builds on GitHub" width={300} />
+          </Magnet>
         </div>
       </div>
     </section>

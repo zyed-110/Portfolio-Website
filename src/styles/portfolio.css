@@ -1199,7 +1199,10 @@ html::-webkit-scrollbar-button {
   content: "";
   width: 7px;
   height: 7px;
-  background: var(--ember);
+  border-radius: 999px;
+  background: var(--ember-2);
+  box-shadow: 0 0 10px var(--ember-2);
+  flex-shrink: 0;
 }
 .hero .hero__title {
   font-family: var(--font-h);
@@ -1795,14 +1798,16 @@ html::-webkit-scrollbar-button {
 }
 .crow {
   border-radius: 14px;
-  border: 1px solid var(--line);
-  background: rgba(34, 9, 13, 0.72);
-  overflow: hidden;
-  transition: border-color 0.3s var(--ease), background 0.3s var(--ease), transform 0.3s var(--ease);
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  transition: transform 0.3s var(--ease);
+}
+.crow__spot {
+  border-radius: 14px;
 }
 .crow[data-open="true"] {
-  border-color: rgba(240, 156, 163, 0.55);
-  background: rgba(40, 11, 16, 0.92);
+  border-color: var(--ember-deep);
 }
 .crow__trigger {
   width: 100%;
@@ -1973,17 +1978,23 @@ html::-webkit-scrollbar-button {
 .fcardp {
   display: flex;
   flex-direction: column;
-  padding: 14px;
-  border-radius: 14px;
-  border: 1px solid var(--line);
-  background: rgba(34, 9, 13, 0.72);
+  padding: 0;
+  border-radius: 16px;
+  border: 0;
+  background: transparent;
   animation: pcard-in 0.7s var(--ease) both;
   animation-delay: var(--d, 0s);
-  transition: border-color 0.3s var(--ease), background 0.3s var(--ease), transform 0.3s var(--ease);
+  transition: transform 0.3s var(--ease);
+}
+.fcardp__spot {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px !important;
+  border-radius: 16px !important;
 }
 @media (hover: hover) and (pointer: fine) {
   .fcardp:hover {
-    border-color: rgba(245, 214, 218, 0.45);
     transform: translateY(-3px);
   }
   .fcardp:hover .crow__toggle {

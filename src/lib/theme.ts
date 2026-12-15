@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 export interface ThemePreset {
   id: string;
   label: string;
@@ -196,8 +198,41 @@ let currentParticles: {
   shellRgb: THEME_PRESETS[0].shellRgb,
 };
 
+let currentPreset: ThemePreset = THEME_PRESETS[0];
+
 export function getParticleThemeColors() {
   return currentParticles;
+}
+
+export function getActiveThemeColors() {
+  const v = currentPreset.vars;
+  return {
+    id: currentPreset.id,
+    ink: v["--ink"],
+    ink2: v["--ink-2"],
+    fg2: v["--fg-2"],
+    fg3: v["--fg-3"],
+    ember: v["--ember"],
+    ember2: v["--ember-2"],
+    emberDeep: v["--ember-deep"],
+    surface: v["--surface"],
+    paper: v["--paper"],
+    paper2: v["--paper-2"],
+    paperDeep: v["--paper-deep"],
+  };
+}
+
+export function useThemeColors() {
+  const [colors, setColors] = useState(getActiveThemeColors);
+
+  useEffect(() => {
+    const onChange = () => setColors(getActiveThemeColors());
+    onChange();
+    window.addEventListener("zyed-theme-change", onChange);
+    return () => window.removeEventListener("zyed-theme-change", onChange);
+  }, []);
+
+  return colors;
 }
 
 function hexToRgb(hex: string): [number, number, number] {
@@ -329,6 +364,7 @@ export function applyTheme(themeId: string, customHex?: string, persist = true) 
     metaTheme.setAttribute("content", preset.themeColor);
   }
 
+  currentPreset = preset;
   currentParticles = {
     speckRgb: preset.speckRgb,
     shellRgb: preset.shellRgb,

@@ -1,7 +1,11 @@
 import { useEffect, useState } from "react";
 import { PROFILE } from "../data/portfolio";
 import { sfx } from "../lib/sound";
+import { useThemeColors } from "../lib/theme";
 import { FoldingParticleShell } from "./FoldingParticleShell";
+import BlurText from "./reactbits/BlurText";
+import Magnet from "./reactbits/Magnet";
+import ShinyText from "./reactbits/ShinyText";
 
 interface HeroProps {
   ready: boolean;
@@ -12,6 +16,7 @@ interface HeroProps {
 const FULL_LINE = "Hello there, I'm Zyed.";
 
 export function Hero({ ready, onOpenResume, onOpenContact }: HeroProps) {
+  const themeColors = useThemeColors();
   const [typedCount, setTypedCount] = useState(0);
   const [textDone, setTextDone] = useState(false);
 
@@ -53,7 +58,12 @@ export function Hero({ ready, onOpenResume, onOpenContact }: HeroProps) {
       <FoldingParticleShell mode="orb" />
       <div className="wrap hero__content">
         <p className="hero__eyebrow">
-          {PROFILE.fullName} · {PROFILE.role} · Bengaluru
+          <ShinyText
+            text={`${PROFILE.fullName} · ${PROFILE.role} · Bengaluru`}
+            speed={3.2}
+            color={themeColors.fg2}
+            shineColor={themeColors.ink}
+          />
         </p>
         <h1 className="hero__title">
           <span className="sr-only">{FULL_LINE}</span>
@@ -66,11 +76,24 @@ export function Hero({ ready, onOpenResume, onOpenContact }: HeroProps) {
             )}
           </span>
         </h1>
-        <p className={`hero__lead${textDone ? " is-in" : ""}`}>
-          AI &amp; software engineer building machine learning systems, computer vision pipelines,
-          and scalable backend architectures, end to end. Software Engineering Intern at Contriver,
-          Data Science Intern at Skillfied Mentor, and 2026 CSE (Data Science) graduate.
-        </p>
+        {textDone ? (
+          <BlurText
+            text="AI & software engineer building machine learning systems, computer vision pipelines, and scalable backend architectures, end to end. Software Engineering Intern at Contriver, Data Science Intern at Skillfied Mentor, and 2026 CSE (Data Science) graduate."
+            animateBy="words"
+            direction="bottom"
+            delay={18}
+            blur={6}
+            distance={10}
+            trigger="load"
+            className="hero__lead is-in"
+          />
+        ) : (
+          <p className="hero__lead">
+            AI &amp; software engineer building machine learning systems, computer vision pipelines,
+            and scalable backend architectures, end to end. Software Engineering Intern at Contriver,
+            Data Science Intern at Skillfied Mentor, and 2026 CSE (Data Science) graduate.
+          </p>
+        )}
         <div className={`hero__actions${textDone ? " is-in" : ""}`}>
           <a className="hero__next" href="#story" onClick={() => sfx.pop()}>
             Scroll to explore
@@ -83,26 +106,30 @@ export function Hero({ ready, onOpenResume, onOpenContact }: HeroProps) {
               />
             </svg>
           </a>
-          <button
-            type="button"
-            className="plink plink--solid"
-            onClick={() => {
-              sfx.pop();
-              onOpenResume();
-            }}
-          >
-            Résumé &amp; CV ↗
-          </button>
-          <button
-            type="button"
-            className="plink"
-            onClick={() => {
-              sfx.pop();
-              onOpenContact();
-            }}
-          >
-            Contact me ↗
-          </button>
+          <Magnet padding={34} magnetStrength={5} scale={1.03} tilt={3}>
+            <button
+              type="button"
+              className="plink plink--solid"
+              onClick={() => {
+                sfx.pop();
+                onOpenResume();
+              }}
+            >
+              Résumé &amp; CV ↗
+            </button>
+          </Magnet>
+          <Magnet padding={34} magnetStrength={5} scale={1.03} tilt={3}>
+            <button
+              type="button"
+              className="plink"
+              onClick={() => {
+                sfx.pop();
+                onOpenContact();
+              }}
+            >
+              Contact me ↗
+            </button>
+          </Magnet>
         </div>
       </div>
     </section>

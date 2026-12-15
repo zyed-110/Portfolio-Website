@@ -16,7 +16,34 @@ import {
   WALL_TILES,
 } from "../data/portfolio";
 import { sfx } from "../lib/sound";
+import { useThemeColors } from "../lib/theme";
 import { ArrowDiagonal, HorizontalTrack, MagneticCta, SplitHeadline } from "./EffectsPrimitives";
+import CountUp from "./reactbits/CountUp";
+import DecryptedText from "./reactbits/DecryptedText";
+import Magnet from "./reactbits/Magnet";
+import ShinyText from "./reactbits/ShinyText";
+import SpotlightCard from "./reactbits/SpotlightCard";
+
+function AnimatedMetric({ value }: { value: string }) {
+  const match = /^([+-]?)(\d+(?:\.\d+)?)(.*)$/.exec(value.trim());
+  if (!match) return <>{value}</>;
+  const [, rawPrefix, numStr, suffix] = match;
+  const num = Number(numStr);
+  const decimals = numStr.includes(".") ? numStr.split(".")[1].length : 0;
+  const leadingZero = !numStr.includes(".") && numStr.length > 1 && numStr.startsWith("0") ? "0" : "";
+  return (
+    <CountUp
+      to={num}
+      from={num > 100 ? Math.max(0, num - 26) : 0}
+      decimals={decimals}
+      prefix={`${rawPrefix}${leadingZero}`}
+      suffix={suffix}
+      duration={1.5}
+      easing="expo"
+      trigger="view"
+    />
+  );
+}
 
 export function SignalsSection() {
   const marqueeRef = useRef<HTMLDivElement>(null);
@@ -77,7 +104,14 @@ export function SignalsSection() {
     <section aria-label="Where the work has landed" className="signals">
       <div className="wrap">
         <div className="signals__intro">
-          <p className="signals__label">WHERE THE WORK HAS LANDED</p>
+          <p className="signals__label">
+            <DecryptedText
+              text="WHERE THE WORK HAS LANDED"
+              animateOn="inViewHover"
+              speed={36}
+              sequential
+            />
+          </p>
           <p className="signals__text">
             Two industry internships in Bengaluru, four flagship AI &amp; mobile systems, 15+ builds
             and six verified certificates across data science and software engineering.
@@ -103,12 +137,18 @@ export function SignalsSection() {
 }
 
 export function StorySection() {
+  const themeColors = useThemeColors();
   return (
     <section aria-labelledby="story-title" className="story" id="story-chapters">
       <div className="wrap">
         <div className="story__head">
           <p className="eyebrow rv" data-rv="true">
-            The story so far
+            <ShinyText
+              text="The story so far"
+              speed={3.2}
+              color={themeColors.fg2}
+              shineColor={themeColors.ink}
+            />
           </p>
           <SplitHeadline
             id="story-title"
@@ -138,7 +178,9 @@ export function StorySection() {
               {/* From Uiverse.io by adamgiebl - https://uiverse.io/adamgiebl/strong-zebra-87
                   MIT License, Copyright (c) adamgiebl (Adam Giebl) */}
               <a className="story__card" href={ch.href} onClick={() => sfx.pop()}>
-                <span className="story__issue">{ch.issue}</span>
+                <span className="story__issue">
+                  <DecryptedText text={ch.issue} animateOn="inViewHover" speed={28} sequential />
+                </span>
                 <span className="story__title">{ch.title}</span>
                 <span className="story__text">{ch.text}</span>
                 <span aria-hidden="true" className="story__go">
@@ -158,6 +200,7 @@ export function InternshipsSection({
 }: {
   onOpenCert: (file: string, title: string) => void;
 }) {
+  const themeColors = useThemeColors();
   return (
     <section
       aria-labelledby="intern-title"
@@ -169,7 +212,12 @@ export function InternshipsSection({
         intro={
           <div className="hpanel hpanel--intro">
             <p className="eyebrow rv" data-rv="true">
-              Experience
+              <ShinyText
+                text="Experience"
+                speed={3.2}
+                color={themeColors.ink2}
+                shineColor={themeColors.ink}
+              />
             </p>
             <SplitHeadline
               id="intern-title"
@@ -195,7 +243,21 @@ export function InternshipsSection({
         }
       >
         {INTERNSHIPS.map((item) => (
-          <article key={item.num} className="hcard icard">
+          <SpotlightCard
+            key={item.num}
+            className="hcard icard !p-0 !rounded-[16px]"
+            spotlightColor={themeColors.ink}
+            intensity={0.14}
+            borderGlow={0.65}
+            spotlightSize={280}
+            style={
+              {
+                "--spotlight-card-surface": "var(--surface)",
+                "--spotlight-card-border": "var(--line)",
+                "--spotlight-card-shadow": "0 20px 44px -26px rgba(0, 0, 0, 0.55)",
+              } as React.CSSProperties
+            }
+          >
             <div className="hcard__body">
               <p className="hcard__num">
                 {item.num} · {item.when} · {item.where}
@@ -222,7 +284,7 @@ export function InternshipsSection({
                 </button>
               )}
             </div>
-          </article>
+          </SpotlightCard>
         ))}
       </HorizontalTrack>
     </section>
@@ -234,6 +296,7 @@ export function SystemsSpotlightSection({
 }: {
   onOpenProject: (idx: number, originEl?: HTMLElement | null) => void;
 }) {
+  const themeColors = useThemeColors();
   return (
     <section
       aria-labelledby="systems-title"
@@ -243,7 +306,12 @@ export function SystemsSpotlightSection({
       <div className="wrap">
         <div className="clients__head">
           <p className="eyebrow rv" data-rv="true">
-            Flagship systems
+            <ShinyText
+              text="Flagship systems"
+              speed={3.2}
+              color={themeColors.fg2}
+              shineColor={themeColors.ink}
+            />
           </p>
           <SplitHeadline
             id="systems-title"
@@ -266,26 +334,41 @@ export function SystemsSpotlightSection({
         <ol className="clients__cards">
           {SPOTLIGHT_SYSTEMS.map((sys) => (
             <li key={sys.name} className="crow">
-              <button
-                type="button"
-                className="crow__trigger"
-                onClick={(e) => {
-                  sfx.pop();
-                  onOpenProject(sys.projectIndex, e.currentTarget.closest(".crow") as HTMLElement);
-                }}
+              <SpotlightCard
+                className="crow__spot !p-0 !rounded-[14px]"
+                spotlightColor={themeColors.ember2}
+                intensity={0.2}
+                borderGlow={0.75}
+                spotlightSize={280}
+                style={
+                  {
+                    "--spotlight-card-surface": "var(--surface)",
+                    "--spotlight-card-border": "var(--line)",
+                    "--spotlight-card-shadow": "0 16px 38px -24px rgba(0, 0, 0, 0.55)",
+                  } as React.CSSProperties
+                }
               >
-                <div className="crow__top">
-                  <div className="crow__meta">
-                    <span className="crow__role">{sys.role}</span>
-                    <span className="crow__year">{sys.year}</span>
+                <button
+                  type="button"
+                  className="crow__trigger"
+                  onClick={(e) => {
+                    sfx.pop();
+                    onOpenProject(sys.projectIndex, e.currentTarget.closest(".crow") as HTMLElement);
+                  }}
+                >
+                  <div className="crow__top">
+                    <div className="crow__meta">
+                      <span className="crow__role">{sys.role}</span>
+                      <span className="crow__year">{sys.year}</span>
+                    </div>
+                    <h3 className="crow__name">{sys.name}</h3>
+                    <p className="crow__what">{sys.what}</p>
                   </div>
-                  <h3 className="crow__name">{sys.name}</h3>
-                  <p className="crow__what">{sys.what}</p>
-                </div>
-                <span className="crow__toggle" aria-hidden="true">
-                  ↗
-                </span>
-              </button>
+                  <span className="crow__toggle" aria-hidden="true">
+                    ↗
+                  </span>
+                </button>
+              </SpotlightCard>
             </li>
           ))}
         </ol>
@@ -295,13 +378,19 @@ export function SystemsSpotlightSection({
 }
 
 export function SkillsSection({ onOpenResume }: { onOpenResume: () => void }) {
+  const themeColors = useThemeColors();
   return (
     <section aria-labelledby="skills-title" className="skills" id="skills">
       <div className="wrap">
         <div className="skills__head">
           <div>
             <p className="eyebrow rv" data-rv="true">
-              The stack
+              <ShinyText
+                text="The stack"
+                speed={3.2}
+                color={themeColors.fg2}
+                shineColor={themeColors.ink}
+              />
             </p>
             <SplitHeadline
               id="skills-title"
@@ -314,7 +403,9 @@ export function SkillsSection({ onOpenResume }: { onOpenResume: () => void }) {
               ]}
             />
           </div>
-          <MagneticCta label="View résumé" width={260} onClick={onOpenResume} />
+          <Magnet padding={28} magnetStrength={6} scale={1.02}>
+            <MagneticCta label="View résumé" width={260} onClick={onOpenResume} />
+          </Magnet>
         </div>
 
         <div className="skills__grid">
@@ -342,6 +433,7 @@ export function SkillsSection({ onOpenResume }: { onOpenResume: () => void }) {
 }
 
 export function AcademicsSection() {
+  const themeColors = useThemeColors();
   return (
     <section aria-labelledby="academics-title" className="lead" id="academics">
       <HorizontalTrack
@@ -349,7 +441,12 @@ export function AcademicsSection() {
         intro={
           <div className="hpanel hpanel--intro">
             <p className="eyebrow rv" data-rv="true">
-              Academics &amp; foundations
+              <ShinyText
+                text="Academics & foundations"
+                speed={3.2}
+                color={themeColors.fg2}
+                shineColor={themeColors.ink}
+              />
             </p>
             <SplitHeadline
               id="academics-title"
@@ -384,17 +481,33 @@ export function AcademicsSection() {
           />
         </figure>
         {ACADEMICS_CARDS.map((card) => (
-          <article key={card.title} className="hcard lcard">
+          <SpotlightCard
+            key={card.title}
+            className="hcard lcard !p-0 !rounded-[14px]"
+            spotlightColor={themeColors.ember2}
+            intensity={0.2}
+            borderGlow={0.7}
+            spotlightSize={260}
+            style={
+              {
+                "--spotlight-card-surface": "var(--surface)",
+                "--spotlight-card-border": "var(--line)",
+                "--spotlight-card-shadow": "0 18px 42px -24px rgba(0, 0, 0, 0.55)",
+              } as React.CSSProperties
+            }
+          >
             <div className="hcard__body">
               <p className="lrow__role">{card.role}</p>
               <p className="lcard__stat">
-                <b>{card.stat}</b>
+                <b>
+                  <AnimatedMetric value={card.stat} />
+                </b>
                 {card.unit}
               </p>
               <h3 className="hcard__title">{card.title}</h3>
               <p className="lrow__text">{card.text}</p>
             </div>
-          </article>
+          </SpotlightCard>
         ))}
       </HorizontalTrack>
     </section>
@@ -490,7 +603,9 @@ export function ShowcaseStageSection() {
         <ul className="wins__stats">
           {SHOWCASE_STATS.map((st) => (
             <li key={st.label} className="wins__stat rv" data-rv="true">
-              <b>{st.value}</b>
+              <b>
+                <AnimatedMetric value={st.value} />
+              </b>
               <span>{st.label}</span>
             </li>
           ))}
@@ -614,6 +729,7 @@ export function CredentialsSection({
 }: {
   onOpenCert: (file: string, title: string) => void;
 }) {
+  const themeColors = useThemeColors();
   return (
     <section
       aria-labelledby="cert-title"
@@ -625,7 +741,12 @@ export function CredentialsSection({
         intro={
           <div className="hpanel hpanel--intro">
             <p className="eyebrow rv" data-rv="true">
-              Licenses &amp; certificates
+              <ShinyText
+                text="Licenses & certificates"
+                speed={3.2}
+                color={themeColors.fg2}
+                shineColor={themeColors.ink}
+              />
             </p>
             <SplitHeadline
               id="cert-title"
@@ -650,7 +771,21 @@ export function CredentialsSection({
         }
       >
         {CERTIFICATIONS.map((cert) => (
-          <article key={cert.id} className="rcard">
+          <SpotlightCard
+            key={cert.id}
+            className="rcard !p-0 !rounded-[12px]"
+            spotlightColor={themeColors.ember2}
+            intensity={0.18}
+            borderGlow={0.68}
+            spotlightSize={260}
+            style={
+              {
+                "--spotlight-card-surface": "var(--paper)",
+                "--spotlight-card-border": "var(--line)",
+                "--spotlight-card-shadow": "0 20px 44px -26px rgba(0, 0, 0, 0.5)",
+              } as React.CSSProperties
+            }
+          >
             <div className="rcard__meta">
               <span className={`pill${cert.isHot ? " pill--hot" : ""}`}>{cert.status}</span>
               <span className="pill">{cert.year}</span>
@@ -686,7 +821,7 @@ export function CredentialsSection({
                 </a>
               </div>
             </div>
-          </article>
+          </SpotlightCard>
         ))}
       </HorizontalTrack>
     </section>
@@ -859,7 +994,9 @@ export function FaqSection({ onOpenContact }: { onOpenContact: () => void }) {
             Let&apos;s talk
           </p>
           <div className="rv" data-rv="true">
-            <MagneticCta label="Contact me (WhatsApp / Mail)" width={290} onClick={onOpenContact} />
+            <Magnet padding={28} magnetStrength={6} scale={1.02}>
+              <MagneticCta label="Contact me (WhatsApp / Mail)" width={290} onClick={onOpenContact} />
+            </Magnet>
           </div>
         </div>
 
