@@ -84,6 +84,9 @@ export function ChromeNav({
   const [themeState, setThemeState] = useState(() => getSavedTheme());
   const navContainerRef = useRef<HTMLDivElement>(null);
   const ribbonRef = useRef<HTMLDivElement>(null);
+  const lensRef = useRef<HTMLSpanElement>(null);
+  const itemRefs = useRef<Record<string, HTMLElement | null>>({});
+  const lastLensKeyRef = useRef<string>("");
   const [activeId, setActiveId] = useState("top");
   const [istTime, setIstTime] = useState("--:--:-- --");
 
@@ -190,6 +193,66 @@ export function ChromeNav({
     };
   }, []);
 
+  const lensTarget = themeOpen ? "theme" : activeId;
+
+  useEffect(() => {
+    const pill = ribbonRef.current;
+    const lens = lensRef.current;
+    if (!pill || !lens) return;
+
+    const isMobile = window.innerWidth <= 1180;
+    const key = isMobile && lensTarget === "top" ? "story" : lensTarget;
+    const targetEl = itemRefs.current[key];
+
+    if (!targetEl || (isMobile && !expanded)) {
+      lens.style.opacity = "0";
+      return;
+    }
+
+    const syncLens = () => {
+      const pRect = pill.getBoundingClientRect();
+      const eRect = targetEl.getBoundingClientRect();
+      if (eRect.width < 2 || eRect.height < 2) {
+        lens.style.opacity = "0";
+        return;
+      }
+      const x = eRect.left - pRect.left;
+      const y = eRect.top - pRect.top;
+      lens.style.width = `${eRect.width.toFixed(1)}px`;
+      lens.style.height = `${eRect.height.toFixed(1)}px`;
+      lens.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      lens.style.opacity = "1";
+    };
+
+    if (lastLensKeyRef.current && lastLensKeyRef.current !== key) {
+      lens.classList.add("is-gliding");
+      const timer = window.setTimeout(() => lens.classList.remove("is-gliding"), 280);
+      syncLens();
+      lastLensKeyRef.current = key;
+      const ro = new ResizeObserver(syncLens);
+      ro.observe(pill);
+      window.addEventListener("resize", syncLens, { passive: true });
+      return () => {
+        window.clearTimeout(timer);
+        ro.disconnect();
+        window.removeEventListener("resize", syncLens);
+      };
+    }
+
+    lastLensKeyRef.current = key;
+    const rafId = requestAnimationFrame(syncLens);
+    const delayId = window.setTimeout(syncLens, 340);
+    const ro = new ResizeObserver(syncLens);
+    ro.observe(pill);
+    window.addEventListener("resize", syncLens, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.clearTimeout(delayId);
+      ro.disconnect();
+      window.removeEventListener("resize", syncLens);
+    };
+  }, [lensTarget, expanded]);
+
   return (
     <>
       <a className="skip-link" href="#main">
@@ -203,9 +266,13 @@ export function ChromeNav({
             ref={ribbonRef}
             className={`ribbon-pill${expanded ? " expanded" : ""}`}
           >
+            <span ref={lensRef} className="nav-glass-lens" aria-hidden="true" />
             <a
+              ref={(el) => {
+                itemRefs.current["top"] = el;
+              }}
               href="#top"
-              className={`logo${activeId === "top" ? " active" : ""}`}
+              className={`logo${lensTarget === "top" ? " active" : ""}`}
               aria-label={`${PROFILE.fullName}, back to top`}
               onClick={() => sfx.tick()}
             >
@@ -218,11 +285,15 @@ export function ChromeNav({
               {RIBBON_ITEMS.map((item) => (
                 <li key={item.id}>
                   <a
+                    ref={(el) => {
+                      itemRefs.current[item.id] = el;
+                    }}
                     href={`#${item.id}`}
-                    className={`nav-anim-btn${activeId === item.id ? " active" : ""}`}
+                    className={`nav-anim-btn${lensTarget === item.id ? " active" : ""}`}
                     aria-label={item.label}
                     onClick={() => {
                       sfx.pop();
+                      setActiveId(item.id);
                       setExpanded(false);
                     }}
                   >
@@ -233,6 +304,9 @@ export function ChromeNav({
               ))}
               <li>
                 <button
+                  ref={(el) => {
+                    itemRefs.current["resume"] = el;
+                  }}
                   type="button"
                   className="nav-anim-btn"
                   aria-label="Open Résumé"
@@ -249,6 +323,9 @@ export function ChromeNav({
               </li>
               <li>
                 <button
+                  ref={(el) => {
+                    itemRefs.current["theme"] = el;
+                  }}
                   type="button"
                   className={`nav-anim-btn${themeOpen ? " active" : ""}`}
                   aria-label="Theme color"
