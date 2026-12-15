@@ -215,8 +215,8 @@ export function ResumeModal({
 
         <ul className="rmodal__list">
           <li>
-            <span className="rmodal__tile" style={{ background: "#44161E", color: "#FDF4F5" }}>
-              <span style={{ background: "#A52E36" }} />
+            <span className="rmodal__tile" style={{ background: "var(--paper-2)", color: "var(--ink)" }}>
+              <span style={{ background: "var(--ember)" }} />
               CV
             </span>
             <span className="rmodal__name">
@@ -246,8 +246,8 @@ export function ResumeModal({
 
           {CERTIFICATIONS.slice(0, 3).map((cert) => (
             <li key={cert.id}>
-              <span className="rmodal__tile" style={{ background: "#351016", color: "#FDF4F5" }}>
-                <span style={{ background: "#A52E36" }} />
+              <span className="rmodal__tile" style={{ background: "var(--paper)", color: "var(--ink)" }}>
+                <span style={{ background: "var(--ember)" }} />
                 PDF
               </span>
               <span className="rmodal__name">

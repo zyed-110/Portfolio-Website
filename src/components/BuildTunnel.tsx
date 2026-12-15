@@ -68,7 +68,13 @@ function TunnelCard({
       className="absolute left-1/2 top-1/2 aspect-[4/5] select-none will-change-transform"
     >
       {item.kind === "image" ? (
-        <div className="group relative h-full w-full overflow-hidden rounded-2xl bg-[#22090D] p-2 shadow-2xl shadow-black/45 ring-1 ring-[#A52E36]/35 transition-shadow duration-500 hover:shadow-[#A52E36]/40 hover:ring-[#A52E36]">
+        <div
+          className="group relative h-full w-full overflow-hidden rounded-2xl p-2 shadow-2xl shadow-black/45 transition-shadow duration-500"
+          style={{
+            background: "var(--paper-deep)",
+            boxShadow: "0 25px 50px -12px rgba(0,0,0,0.5), 0 0 0 1px var(--line)",
+          }}
+        >
           <img
             src={item.src}
             alt={item.alt}
@@ -77,12 +83,17 @@ function TunnelCard({
             decoding="async"
             className="h-full w-full object-contain transition-transform duration-700 ease-out group-hover:scale-105"
           />
-          <div className="absolute inset-0 flex flex-col justify-end gap-1 bg-gradient-to-t from-[#1D070B]/90 via-[#351016]/20 to-transparent p-4 sm:p-5">
-            <span className="font-mono text-[11px] uppercase tracking-widest text-[#FDF4F5] drop-shadow-md sm:text-xs">
+          <div
+            className="absolute inset-0 flex flex-col justify-end gap-1 p-4 sm:p-5"
+            style={{
+              background: "linear-gradient(to top, color-mix(in srgb, var(--black) 92%, transparent), color-mix(in srgb, var(--paper) 18%, transparent), transparent)",
+            }}
+          >
+            <span className="font-mono text-[11px] uppercase tracking-widest drop-shadow-md sm:text-xs" style={{ color: "var(--ink)" }}>
               {item.title}
             </span>
             {item.caption && (
-              <span className="font-mono text-[10px] uppercase tracking-widest text-[#E3B4BA]">
+              <span className="font-mono text-[10px] uppercase tracking-widest" style={{ color: "var(--fg-2)" }}>
                 {item.caption}
               </span>
             )}
@@ -90,10 +101,14 @@ function TunnelCard({
         </div>
       ) : (
         <div
-          className="flex h-full w-full flex-col justify-between rounded-2xl p-5 shadow-2xl shadow-black/50 ring-1 ring-[#A52E36]/55"
-          style={{ background: "#44161E", color: "#FDF4F5" }}
+          className="flex h-full w-full flex-col justify-between rounded-2xl p-5 shadow-2xl shadow-black/50"
+          style={{
+            background: "var(--paper-2)",
+            color: "var(--ink)",
+            boxShadow: "0 25px 50px -12px rgba(0,0,0,0.5), 0 0 0 1px var(--ember)",
+          }}
         >
-          <span className="font-mono text-xs" style={{ color: "#E3B4BA" }}>{item.num}</span>
+          <span className="font-mono text-xs" style={{ color: "var(--fg-2)" }}>{item.num}</span>
           <div className="flex flex-col gap-2">
             <span className="text-xl font-medium leading-tight tracking-tight sm:text-2xl">
               {item.title}

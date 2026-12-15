@@ -315,21 +315,6 @@ export const INTERNSHIPS: InternshipItem[] = [
     note: "Verified internship credential · ID: SKI-DS-2025.",
     certFile: "./certificates/SkillFied_Internship.pdf",
   },
-  {
-    num: "03",
-    when: "2022 – 2026",
-    where: "Bengaluru · VTU",
-    company: "KNS Institute of Technology",
-    role: "Undergraduate Engineering Scholar — B.E. CSE (Data Science)",
-    sub: "8.1 CGPA with applied AI & mobile systems.",
-    image: "./media/nav-1.jpeg",
-    imageAlt: "Applied geospatial and computer vision navigation build",
-    points: [
-      "Specializing in Artificial Intelligence and Data Science under Visvesvaraya Technological University (VTU).",
-      "Core coursework across AI, Machine Learning, DBMS, Data Structures & Algorithms, OOP (Java), and Computer Networks.",
-      "Leading practical builds in computer vision, autonomous voice agents, healthcare ML, and React Native apps.",
-    ],
-  },
 ];
 
 export const PROJECTS: ProjectItem[] = [
@@ -733,11 +718,11 @@ export const SKILL_GROUPS = [
 
 export const ACADEMICS_CARDS = [
   {
-    role: "Degree · 2022 – 2026",
+    role: "College · 2022 – 2026 · Bengaluru",
     stat: "8.1",
     unit: "CGPA / 10",
-    title: "B.E. Computer Science & Engineering (Data Science)",
-    text: "KNS Institute of Technology, Bengaluru — affiliated to Visvesvaraya Technological University (VTU), Belagavi.",
+    title: "KNS Institute of Technology (VTU)",
+    text: "Undergraduate Engineering Scholar — B.E. Computer Science & Engineering (Data Science), affiliated to VTU, Belagavi. Leading applied builds across computer vision, autonomous voice agents, healthcare ML, and React Native apps.",
   },
   {
     role: "Core AI & Systems",

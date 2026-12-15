@@ -184,8 +184,8 @@ export function InternshipsSection({
               ]}
             />
             <p className="lede">
-              Backend architecture at Contriver, supervised ML pipelines at Skillfied Mentor, and a
-              CSE (Data Science) degree at KNS Institute of Technology (VTU).
+              Backend architecture and FastAPI services at Contriver alongside automated data
+              preprocessing and supervised ML pipelines at Skillfied Mentor.
             </p>
             <p aria-hidden="true" className="hpanel__hint">
               <span className="hint-desk">Keep scrolling →</span>
@@ -557,15 +557,15 @@ function CertDiagram({ type }: { type: string }) {
             <path d="M16 0H0V16" fill="none" stroke="rgba(245,214,218,0.1)" strokeWidth="1" />
           </pattern>
         </defs>
-        <rect fill="#351016" height="225" width="400" />
+        <rect fill="var(--paper)" height="225" width="400" />
         <rect fill={`url(#grid-${type})`} height="225" width="400" />
-        <line stroke="rgba(245,214,218,0.28)" strokeWidth="1" x1="70" x2="200" y1="112" y2="58" />
-        <line stroke="rgba(245,214,218,0.28)" strokeWidth="1" x1="200" x2="330" y1="58" y2="112" />
-        <line stroke="rgba(245,214,218,0.28)" strokeWidth="1" x1="70" x2="200" y1="112" y2="168" />
-        <line stroke="rgba(245,214,218,0.28)" strokeWidth="1" x1="200" x2="330" y1="168" y2="112" />
+        <line stroke="var(--line-dark)" strokeWidth="1" x1="70" x2="200" y1="112" y2="58" />
+        <line stroke="var(--line-dark)" strokeWidth="1" x1="200" x2="330" y1="58" y2="112" />
+        <line stroke="var(--line-dark)" strokeWidth="1" x1="70" x2="200" y1="112" y2="168" />
+        <line stroke="var(--line-dark)" strokeWidth="1" x1="200" x2="330" y1="168" y2="112" />
         <line
           className="wvis__pulse"
-          stroke="#A52E36"
+          stroke="var(--ember)"
           strokeWidth="2.5"
           x1="70"
           x2="200"
@@ -574,7 +574,7 @@ function CertDiagram({ type }: { type: string }) {
         />
         <line
           className="wvis__pulse"
-          stroke="#C94B53"
+          stroke="var(--ember-2)"
           strokeWidth="2.5"
           style={{ animationDelay: "0.4s" }}
           x1="200"
@@ -583,16 +583,16 @@ function CertDiagram({ type }: { type: string }) {
           y2="112"
         />
         <rect
-          fill="#22090D"
+          fill="var(--paper-deep)"
           height="28"
           rx="4"
-          stroke="#A52E36"
+          stroke="var(--ember)"
           width="76"
           x="162"
           y="44"
         />
         <text
-          fill="#FDF4F5"
+          fill="var(--ink)"
           fontFamily="monospace"
           fontSize="10"
           textAnchor="middle"
@@ -601,9 +601,9 @@ function CertDiagram({ type }: { type: string }) {
         >
           {type.toUpperCase()}
         </text>
-        <circle cx="70" cy="112" r="14" fill="#FDF4F5" stroke="#A52E36" />
-        <circle cx="330" cy="112" r="14" fill="#A52E36" stroke="#FDF4F5" />
-        <circle cx="200" cy="168" r="10" fill="#A52E36" />
+        <circle cx="70" cy="112" r="14" fill="var(--ink)" stroke="var(--ember)" />
+        <circle cx="330" cy="112" r="14" fill="var(--ember)" stroke="var(--ink)" />
+        <circle cx="200" cy="168" r="10" fill="var(--ember)" />
       </svg>
     </div>
   );

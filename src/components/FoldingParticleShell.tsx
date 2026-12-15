@@ -2,6 +2,7 @@
 // Folding Particle Shell — Originkit
 
 import { useEffect, useRef } from "react";
+import { getParticleThemeColors } from "../lib/theme";
 
 const ADVANCED_DEFAULTS = {
   shellCount: 32500,
@@ -40,8 +41,6 @@ const ADVANCED_DEFAULTS = {
   hover: 100,
 };
 
-const SHELL_COLOR: [number, number, number] = [0.992, 0.957, 0.961]; // #FDF4F5
-const SPECK_COLOR: [number, number, number] = [0.788, 0.294, 0.325]; // #C94B53
 const PIT_DIR = (() => {
   const l = Math.hypot(0.12, 0.3, 0.95);
   return [0.12 / l, 0.3 / l, 0.95 / l] as const;
@@ -456,6 +455,16 @@ export function FoldingParticleShell({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const live = useRef({ speed, scale, fold, density });
   live.current = { speed, scale, fold, density };
+  const themeRgbRef = useRef(getParticleThemeColors());
+
+  useEffect(() => {
+    const syncColors = () => {
+      themeRgbRef.current = getParticleThemeColors();
+    };
+    syncColors();
+    window.addEventListener("zyed-theme-change", syncColors);
+    return () => window.removeEventListener("zyed-theme-change", syncColors);
+  }, []);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -721,6 +730,7 @@ export function FoldingParticleShell({
       if (speckProg && speckU && speckVao && speckN > 0) {
         const da = (num(adv.driftAngle, 135) * Math.PI) / 180;
         const dr = num(adv.drift, 36) / 1000;
+        const [sr, sg, sb] = themeRgbRef.current.speckRgb;
         gl.useProgram(speckProg);
         gl.uniform2f(speckU.uRes, W, H);
         gl.uniform1f(speckU.uTime, ts);
@@ -728,7 +738,7 @@ export function FoldingParticleShell({
         gl.uniform1f(speckU.uTwinkle, clamp(num(adv.twinkle, 50) / 100, 0, 1));
         gl.uniform1f(speckU.uBright, (num(adv.speckBright, 67) / 100) * 2.0);
         gl.uniform1f(speckU.uSize, 4.5 * dpr * Math.max(0.1, num(adv.speckSize, 93) / 100));
-        gl.uniform3f(speckU.uColor, SPECK_COLOR[0], SPECK_COLOR[1], SPECK_COLOR[2]);
+        gl.uniform3f(speckU.uColor, sr, sg, sb);
         gl.uniform2f(speckU.uCenter, cx, cy);
         gl.uniform1f(speckU.uRadius, R);
         gl.uniform1f(speckU.uGap, clamp(num(adv.gap, 60) / 100, 0, 1));
@@ -742,6 +752,7 @@ export function FoldingParticleShell({
 
       if (trailProg && trailU && trailVao && trailN > 0 && orbFade > 0.01) {
         const oy = cy + R * 0.95;
+        const [or, og, ob] = themeRgbRef.current.shellRgb;
         gl.useProgram(trailProg);
         gl.uniform2f(trailU.uRes, W, H);
         gl.uniform1f(trailU.uTime, ts);
@@ -752,7 +763,7 @@ export function FoldingParticleShell({
         gl.uniform1f(trailU.uStart, num(adv.trailStart, 3));
         gl.uniform1f(trailU.uBright, (num(adv.trailBright, 80) / 100) * 1.4 * orbFade * (1 - easeDock));
         gl.uniform1f(trailU.uSize, 10 * dpr * Math.max(0.1, num(adv.pointSize, 77) / 100));
-        gl.uniform3f(trailU.uColor, SHELL_COLOR[0], SHELL_COLOR[1], SHELL_COLOR[2]);
+        gl.uniform3f(trailU.uColor, or, og, ob);
         gl.uniform1f(trailU.uHalo, 0.5);
         gl.uniform1f(trailU.uAdditive, additive);
         gl.bindVertexArray(trailVao);
@@ -763,6 +774,7 @@ export function FoldingParticleShell({
         const tilt = (num(adv.tilt, 7) * Math.PI) / 180;
         const px01 = mx / W - 0.5;
         const py01 = my / H - 0.5;
+        const [or, og, ob] = themeRgbRef.current.shellRgb;
         gl.useProgram(shellProg);
         gl.uniform2f(shellU.uRes, W, H);
         gl.uniform2f(shellU.uCenter, cx, cy);
@@ -786,7 +798,7 @@ export function FoldingParticleShell({
         gl.uniform1f(shellU.uThick, num(adv.thickness, 7) / 100);
         gl.uniform1f(shellU.uPointPx, 5.4 * dpr * Math.max(0.1, num(adv.pointSize, 77) / 100) * (1 - 0.45 * easeDock));
         gl.uniform1f(shellU.uIntensity, (num(adv.shellGlow, 71) / 40) * orbFade);
-        gl.uniform3f(shellU.uColor, SHELL_COLOR[0], SHELL_COLOR[1], SHELL_COLOR[2]);
+        gl.uniform3f(shellU.uColor, or, og, ob);
         gl.uniform1f(shellU.uShed, (clamp(num(adv.shed, 66), 0, 100) / 100) * 0.2 * (1 - easeDock));
         gl.uniform2f(shellU.uMouse, mx, my);
         gl.uniform1f(shellU.uHover, hover);

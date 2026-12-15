@@ -72,10 +72,28 @@ function KeycapOrbCanvas({
       return geo;
     });
 
+    const readOrbTheme = () => {
+      const cs = getComputedStyle(document.documentElement);
+      const val = (k: string, d: string) => cs.getPropertyValue(k).trim() || d;
+      return {
+        paper: val("--paper", "#351016"),
+        paperDeep: val("--paper-deep", "#22090D"),
+        paper2: val("--paper-2", "#44161E"),
+        ember: val("--ember", "#A52E36"),
+        ember2: val("--ember-2", "#D96A73"),
+        ink: val("--ink", "#FDF4F5"),
+        fg2: val("--fg-2", "#E3B4BA"),
+        fg3: val("--fg-3", "#C48890"),
+        line: val("--line", "rgba(245, 214, 218, 0.32)"),
+      };
+    };
+
+    let orbColors = readOrbTheme();
+
     // Core subtle sphere
     const coreGeo = new THREE.SphereGeometry(1.55, 32, 32);
     const coreMat = new THREE.MeshStandardMaterial({
-      color: 0x351016,
+      color: new THREE.Color(orbColors.paper),
       roughness: 0.72,
       metalness: 0.08,
       transparent: true,
@@ -89,20 +107,20 @@ function KeycapOrbCanvas({
       canvas.width = 256;
       canvas.height = 256;
       const ctx = canvas.getContext("2d")!;
-      ctx.fillStyle = active ? "#A52E36" : item.highlight ? "#22090D" : "#44161E";
+      ctx.fillStyle = active ? orbColors.ember : item.highlight ? orbColors.paperDeep : orbColors.paper2;
       ctx.fillRect(0, 0, 256, 256);
 
-      ctx.strokeStyle = active ? "#FDF4F5" : item.highlight ? "#C94B53" : "rgba(245, 214, 218, 0.32)";
+      ctx.strokeStyle = active ? orbColors.ink : item.highlight ? orbColors.ember2 : orbColors.line;
       ctx.lineWidth = 12;
       ctx.strokeRect(10, 10, 236, 236);
 
-      ctx.fillStyle = "#FDF4F5";
+      ctx.fillStyle = orbColors.ink;
       ctx.font = "bold 56px monospace";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(item.label, 128, 114);
 
-      ctx.fillStyle = active ? "#FFFFFF" : item.highlight ? "#E3B4BA" : "#C48890";
+      ctx.fillStyle = active ? "#FFFFFF" : item.highlight ? orbColors.fg2 : orbColors.fg3;
       ctx.font = "500 22px sans-serif";
       ctx.fillText(item.language, 128, 174);
 
@@ -300,6 +318,25 @@ function KeycapOrbCanvas({
     };
     document.addEventListener("visibilitychange", onVisibility);
 
+    const onThemeChange = () => {
+      orbColors = readOrbTheme();
+      coreMat.color.set(orbColors.paper);
+      keyMeshes.forEach((entry) => {
+        const oldNormal = entry.normalTex;
+        const oldActive = entry.activeTex;
+        entry.normalTex = makeKeyTexture(entry.item, false);
+        entry.activeTex = makeKeyTexture(entry.item, true);
+        entry.normalMat.map = entry.normalTex;
+        entry.activeMat.map = entry.activeTex;
+        entry.normalMat.needsUpdate = true;
+        entry.activeMat.needsUpdate = true;
+        oldNormal.dispose();
+        oldActive.dispose();
+      });
+      renderer?.render(scene, camera);
+    };
+    window.addEventListener("zyed-theme-change", onThemeChange);
+
     // Render initial frame immediately so first paint has content even before scroll
     renderer.render(scene, camera);
 
@@ -307,6 +344,7 @@ function KeycapOrbCanvas({
       cancelAnimationFrame(raf);
       io.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("zyed-theme-change", onThemeChange);
       canvas.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
