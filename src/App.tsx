@@ -15,7 +15,6 @@ import {
   WallSection,
 } from "./components/EditorialSections";
 import { ScrollBand, useRevealObserver } from "./components/EffectsPrimitives";
-import { FoldingParticleShell } from "./components/FoldingParticleShell";
 import { Hero } from "./components/Hero";
 import {
   CertModal,
@@ -92,7 +91,6 @@ export function App() {
           </filter>
         </defs>
       </svg>
-      <FoldingParticleShell mode="specks" />
       <Preloader onDone={handleDone} />
 
       <ChromeNav onOpenResume={handleOpenResume} />
