@@ -25,7 +25,6 @@ import {
   ProjectModal,
   ResumeModal,
 } from "./components/ModalsAndFooter";
-import { OrbCompanion } from "./components/OrbCompanion";
 import { Preloader } from "./components/Preloader";
 
 const BuildTunnel = lazy(() =>
@@ -146,10 +145,6 @@ export function App() {
       />
       <CertModal cert={activeCert} onClose={handleCloseCert} />
       <ContactModal open={contactOpen} onClose={handleCloseContact} />
-      <OrbCompanion
-        onOpenResume={handleOpenResume}
-        onOpenContact={handleOpenContact}
-      />
     </div>
   );
 }

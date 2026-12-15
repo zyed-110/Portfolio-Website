@@ -282,60 +282,66 @@ export function ChromeNav({
             </button>
           </div>
 
-          {themeOpen && (
-            <div className="theme-panel" role="dialog" aria-label="Choose theme color">
-              <div className="theme-panel__head">
-                <span className="theme-panel__title">Theme Color</span>
+          <div
+            className={`theme-panel${themeOpen ? " is-open" : ""}`}
+            role="dialog"
+            aria-label="Choose theme color"
+            aria-hidden={!themeOpen}
+          >
+            <div className="theme-panel__head">
+              <span className="theme-panel__title">Theme Color</span>
+              <button
+                type="button"
+                className="theme-panel__close"
+                aria-label="Close theme picker"
+                tabIndex={themeOpen ? 0 : -1}
+                onClick={() => {
+                  sfx.tick();
+                  setThemeOpen(false);
+                }}
+              >
+                ×
+              </button>
+            </div>
+
+            <div className="theme-panel__swatches">
+              {THEME_PRESETS.map((preset) => (
                 <button
+                  key={preset.id}
                   type="button"
-                  className="theme-panel__close"
-                  aria-label="Close theme picker"
-                  onClick={() => {
-                    sfx.tick();
-                    setThemeOpen(false);
-                  }}
-                >
-                  ×
-                </button>
-              </div>
-
-              <div className="theme-panel__swatches">
-                {THEME_PRESETS.map((preset) => (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    className={`theme-swatch${themeState.id === preset.id ? " is-active" : ""}`}
-                    onClick={() => selectPreset(preset.id)}
-                  >
-                    <span
-                      className="theme-swatch__dot"
-                      style={{ background: preset.swatch }}
-                      aria-hidden="true"
-                    />
-                    <span>{preset.label}</span>
-                  </button>
-                ))}
-
-                <label
-                  className={`theme-swatch theme-swatch--custom${themeState.id === "custom" ? " is-active" : ""}`}
+                  tabIndex={themeOpen ? 0 : -1}
+                  className={`theme-swatch${themeState.id === preset.id ? " is-active" : ""}`}
+                  onClick={() => selectPreset(preset.id)}
                 >
                   <span
                     className="theme-swatch__dot"
-                    style={{ background: themeState.customHex }}
+                    style={{ background: preset.swatch }}
                     aria-hidden="true"
                   />
-                  <span>Custom</span>
-                  <input
-                    type="color"
-                    className="theme-swatch__input"
-                    value={themeState.customHex}
-                    aria-label="Pick custom accent color"
-                    onChange={(e) => selectCustomColor(e.target.value)}
-                  />
-                </label>
-              </div>
+                  <span>{preset.label}</span>
+                </button>
+              ))}
+
+              <label
+                className={`theme-swatch theme-swatch--custom${themeState.id === "custom" ? " is-active" : ""}`}
+              >
+                <span
+                  className="theme-swatch__dot"
+                  style={{ background: themeState.customHex }}
+                  aria-hidden="true"
+                />
+                <span>Custom</span>
+                <input
+                  type="color"
+                  className="theme-swatch__input"
+                  value={themeState.customHex}
+                  tabIndex={themeOpen ? 0 : -1}
+                  aria-label="Pick custom accent color"
+                  onChange={(e) => selectCustomColor(e.target.value)}
+                />
+              </label>
             </div>
-          )}
+          </div>
         </div>
       </nav>
 

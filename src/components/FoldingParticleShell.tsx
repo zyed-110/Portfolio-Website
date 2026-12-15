@@ -697,18 +697,18 @@ export function FoldingParticleShell({
       const baseCy = (H * (isMobile ? 28 : 50)) / 100;
       const baseR = Math.min((H * num(adv.shellSize, 22)) / 100, W * 0.32) * sc;
 
-      // Smoothly shrink & glide Hero orb toward the top-right dock as the user scrolls down
+      // Smoothly shrink & fade Hero orb out as the user scrolls down
       const dockThreshold = Math.max(cssH * 0.45, 220);
       const dockP = mode === "orb" ? clamp(window.scrollY / dockThreshold, 0, 1) : 0;
       const easeDock = dockP * dockP * (3 - 2 * dockP);
       const dockCenterX = (cssW - (cssW <= 991 ? 56 : 129)) * dpr;
       const dockCenterY = (window.scrollY + (cssW <= 991 ? 136 : 168)) * dpr;
-      const dockRadius = (cssW <= 991 ? 26 : 32) * dpr;
+      const dockRadius = 0;
 
       const cx = baseCx + (dockCenterX - baseCx) * easeDock;
       const cy = baseCy + (dockCenterY - baseCy) * easeDock;
       const R = baseR + (dockRadius - baseR) * easeDock;
-      const orbFade = mode === "orb" ? clamp(1 - Math.max(0, dockP - 0.72) / 0.28, 0, 1) : 1;
+      const orbFade = mode === "orb" ? clamp(1 - Math.max(0, dockP - 0.55) / 0.45, 0, 1) : 1;
 
       const dens = Math.max(0, num(L.density, 70)) / 70;
       const shellN = wantOrb ? clamp(Math.round(num(adv.shellCount, 32500) * dens), 0, MAX_SHELL) : 0;
