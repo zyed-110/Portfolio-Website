@@ -276,9 +276,7 @@ export function ChromeNav({
               aria-label={`${PROFILE.fullName}, back to top`}
               onClick={() => sfx.tick()}
             >
-              <span className="logo-symbol">[</span>
               <span className="logo-name">{PROFILE.shortName}</span>
-              <span className="logo-symbol">]</span>
             </a>
 
             <ul className="nav-links">
