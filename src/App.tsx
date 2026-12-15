@@ -68,24 +68,24 @@ export function App() {
         <defs>
           <filter
             id="real-liquid-glass"
-            x="-15%"
-            y="-15%"
-            width="130%"
-            height="130%"
+            x="-20%"
+            y="-20%"
+            width="140%"
+            height="140%"
             colorInterpolationFilters="sRGB"
           >
             <feTurbulence
               type="fractalNoise"
-              baseFrequency="0.011 0.016"
+              baseFrequency="0.008 0.012"
               numOctaves="2"
               seed="7"
               result="noise"
             />
-            <feGaussianBlur in="noise" stdDeviation="3" result="smoothNoise" />
+            <feGaussianBlur in="noise" stdDeviation="1.8" result="smoothNoise" />
             <feDisplacementMap
               in="SourceGraphic"
               in2="smoothNoise"
-              scale="42"
+              scale="84"
               xChannelSelector="R"
               yChannelSelector="G"
             />

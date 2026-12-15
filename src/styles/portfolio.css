@@ -75,8 +75,8 @@
   --maxw: 1480px;
   --r: 6px;
   --bar-y: 44px;
-  --glass-bg: rgba(255, 255, 255, 0.1);
-  --glass-bg-active: rgba(255, 255, 255, 0.14);
+  --glass-bg: rgba(255, 255, 255, 0.025);
+  --glass-bg-active: rgba(255, 255, 255, 0.06);
   --glass-rim: linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.96) 0%,
@@ -738,11 +738,11 @@ html::-webkit-scrollbar-button {
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.34) 0%,
-    rgba(255, 255, 255, 0.14) 50%,
-    rgba(255, 255, 255, 0.08) 100%
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.06) 50%,
+    rgba(255, 255, 255, 0.03) 100%
   );
-  border: 1px solid rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.5);
   box-shadow:
     0 6px 20px rgba(0, 0, 0, 0.28),
     inset 0 2px 4px rgba(255, 255, 255, 0.58),
@@ -1035,9 +1035,9 @@ html::-webkit-scrollbar-button {
     column-gap: 0;
     row-gap: 0;
     transition:
-      width 0.38s cubic-bezier(0.32, 0.72, 0, 1),
-      row-gap 0.38s cubic-bezier(0.32, 0.72, 0, 1),
-      padding 0.38s cubic-bezier(0.32, 0.72, 0, 1),
+      width 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+      row-gap 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+      padding 0.55s cubic-bezier(0.4, 0, 0.2, 1),
       background 0.35s ease,
       box-shadow 0.35s ease;
   }
@@ -1061,32 +1061,32 @@ html::-webkit-scrollbar-button {
     opacity: 0;
     overflow: hidden;
     padding-top: 0;
-    transform: translateY(-8px) scale(0.96);
+    transform: translateY(-6px) scale(0.97);
     transform-origin: top center;
     pointer-events: none;
     visibility: hidden;
     transition:
-      max-height 0.38s cubic-bezier(0.32, 0.72, 0, 1),
-      opacity 0.28s cubic-bezier(0.32, 0.72, 0, 1),
-      transform 0.38s cubic-bezier(0.32, 0.72, 0, 1),
-      padding-top 0.38s cubic-bezier(0.32, 0.72, 0, 1),
-      visibility 0s linear 0.38s;
+      max-height 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.42s cubic-bezier(0.4, 0, 0.2, 1),
+      transform 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+      padding-top 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+      visibility 0s linear 0.55s;
   }
   .nav-links li {
     width: 100%;
   }
   .ribbon-pill.expanded .nav-links {
-    max-height: 360px;
+    max-height: 304px;
     opacity: 1;
     padding-top: 4px;
     transform: translateY(0) scale(1);
     pointer-events: auto;
     visibility: visible;
     transition:
-      max-height 0.38s cubic-bezier(0.32, 0.72, 0, 1),
-      opacity 0.32s cubic-bezier(0.32, 0.72, 0, 1) 0.05s,
-      transform 0.38s cubic-bezier(0.32, 0.72, 0, 1),
-      padding-top 0.38s cubic-bezier(0.32, 0.72, 0, 1),
+      max-height 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.46s cubic-bezier(0.4, 0, 0.2, 1) 0.08s,
+      transform 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+      padding-top 0.55s cubic-bezier(0.4, 0, 0.2, 1),
       visibility 0s linear 0s;
   }
   .nav-anim-btn {
