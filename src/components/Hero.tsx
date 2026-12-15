@@ -4,6 +4,7 @@ import { sfx } from "../lib/sound";
 import { useThemeColors } from "../lib/theme";
 import { FoldingParticleShell } from "./FoldingParticleShell";
 import BlurText from "./reactbits/BlurText";
+import GradientText from "./reactbits/GradientText";
 import Magnet from "./reactbits/Magnet";
 import ShinyText from "./reactbits/ShinyText";
 
@@ -71,7 +72,14 @@ export function Hero({ ready, onOpenResume, onOpenContact }: HeroProps) {
             {prefix}
             {namePart && (
               <span className="hero__name" data-text={namePart}>
-                {namePart}
+                <GradientText
+                  colors={[themeColors.ink, themeColors.emberDeep, themeColors.emberB2, themeColors.ink]}
+                  animationSpeed={5.5}
+                  variant="linear"
+                  className="inline-flex"
+                >
+                  {namePart}
+                </GradientText>
               </span>
             )}
           </span>

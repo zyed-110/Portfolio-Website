@@ -242,13 +242,13 @@ export function InternshipsSection({
           </div>
         }
       >
-        {INTERNSHIPS.map((item) => (
+        {INTERNSHIPS.map((item, idx) => (
           <SpotlightCard
             key={item.num}
             className="hcard icard !p-0 !rounded-[16px]"
-            spotlightColor={themeColors.ink}
-            intensity={0.14}
-            borderGlow={0.65}
+            spotlightColor={idx % 2 === 0 ? themeColors.emberDeep : themeColors.emberB2}
+            intensity={0.18}
+            borderGlow={0.7}
             spotlightSize={280}
             style={
               {
@@ -332,13 +332,13 @@ export function SystemsSpotlightSection({
         </div>
 
         <ol className="clients__cards">
-          {SPOTLIGHT_SYSTEMS.map((sys) => (
+          {SPOTLIGHT_SYSTEMS.map((sys, idx) => (
             <li key={sys.name} className="crow">
               <SpotlightCard
                 className="crow__spot !p-0 !rounded-[14px]"
-                spotlightColor={themeColors.ember2}
-                intensity={0.2}
-                borderGlow={0.75}
+                spotlightColor={idx % 2 === 0 ? themeColors.ember2 : themeColors.emberB2}
+                intensity={0.22}
+                borderGlow={0.78}
                 spotlightSize={280}
                 style={
                   {
@@ -480,13 +480,13 @@ export function AcademicsSection() {
             style={{ objectPosition: "center top" }}
           />
         </figure>
-        {ACADEMICS_CARDS.map((card) => (
+        {ACADEMICS_CARDS.map((card, idx) => (
           <SpotlightCard
             key={card.title}
             className="hcard lcard !p-0 !rounded-[14px]"
-            spotlightColor={themeColors.ember2}
-            intensity={0.2}
-            borderGlow={0.7}
+            spotlightColor={idx % 2 === 0 ? themeColors.ember2 : themeColors.emberB2}
+            intensity={0.22}
+            borderGlow={0.75}
             spotlightSize={260}
             style={
               {
@@ -680,7 +680,7 @@ function CertDiagram({ type }: { type: string }) {
         <line stroke="var(--line-dark)" strokeWidth="1" x1="200" x2="330" y1="168" y2="112" />
         <line
           className="wvis__pulse"
-          stroke="var(--ember)"
+          stroke="var(--ember-2)"
           strokeWidth="2.5"
           x1="70"
           x2="200"
@@ -689,7 +689,7 @@ function CertDiagram({ type }: { type: string }) {
         />
         <line
           className="wvis__pulse"
-          stroke="var(--ember-2)"
+          stroke="var(--ember-b-2)"
           strokeWidth="2.5"
           style={{ animationDelay: "0.4s" }}
           x1="200"
@@ -701,7 +701,7 @@ function CertDiagram({ type }: { type: string }) {
           fill="var(--paper-deep)"
           height="28"
           rx="4"
-          stroke="var(--ember)"
+          stroke="var(--ember-b-2)"
           width="76"
           x="162"
           y="44"
@@ -717,8 +717,8 @@ function CertDiagram({ type }: { type: string }) {
           {type.toUpperCase()}
         </text>
         <circle cx="70" cy="112" r="14" fill="var(--ink)" stroke="var(--ember)" />
-        <circle cx="330" cy="112" r="14" fill="var(--ember)" stroke="var(--ink)" />
-        <circle cx="200" cy="168" r="10" fill="var(--ember)" />
+        <circle cx="330" cy="112" r="14" fill="var(--ember-b)" stroke="var(--ink)" />
+        <circle cx="200" cy="168" r="10" fill="var(--ember-2)" />
       </svg>
     </div>
   );
@@ -770,13 +770,13 @@ export function CredentialsSection({
           </div>
         }
       >
-        {CERTIFICATIONS.map((cert) => (
+        {CERTIFICATIONS.map((cert, idx) => (
           <SpotlightCard
             key={cert.id}
             className="rcard !p-0 !rounded-[12px]"
-            spotlightColor={themeColors.ember2}
-            intensity={0.18}
-            borderGlow={0.68}
+            spotlightColor={idx % 2 === 0 ? themeColors.ember2 : themeColors.emberB2}
+            intensity={0.2}
+            borderGlow={0.72}
             spotlightSize={260}
             style={
               {

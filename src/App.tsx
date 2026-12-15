@@ -66,7 +66,7 @@ export function App() {
 
   return (
     <ClickSpark
-      sparkColor={[themeColors.ink, themeColors.emberDeep, themeColors.ember2]}
+      sparkColor={[themeColors.ink, themeColors.emberDeep, themeColors.emberB2]}
       sparkSize={11}
       sparkRadius={22}
       sparkCount={8}

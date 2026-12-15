@@ -84,9 +84,10 @@ function KeycapOrbCanvas({
         paper: val("--paper", "#351016"),
         paperDeep: val("--paper-deep", "#22090D"),
         paper2: val("--paper-2", "#44161E"),
-        ember: val("--ember", "#A52E36"),
-        ember2: val("--ember-2", "#D96A73"),
-        ink: val("--ink", "#FDF4F5"),
+        ember: val("--ember", "#64748B"),
+        ember2: val("--ember-2", "#94A3B8"),
+        emberB2: val("--ember-b-2", "#38BDF8"),
+        ink: val("--ink", "#F6F7F9"),
         fg2: val("--fg-2", "#E3B4BA"),
         fg3: val("--fg-3", "#C48890"),
         line: val("--line", "rgba(245, 214, 218, 0.32)"),
@@ -115,7 +116,7 @@ function KeycapOrbCanvas({
       ctx.fillStyle = active ? orbColors.ember : item.highlight ? orbColors.paperDeep : orbColors.paper2;
       ctx.fillRect(0, 0, 256, 256);
 
-      ctx.strokeStyle = active ? orbColors.ink : item.highlight ? orbColors.ember2 : orbColors.line;
+      ctx.strokeStyle = active ? orbColors.ink : item.highlight ? orbColors.emberB2 : orbColors.line;
       ctx.lineWidth = 12;
       ctx.strokeRect(10, 10, 236, 236);
 
@@ -450,9 +451,9 @@ export function WorkAndOrbSection({
             >
               <SpotlightCard
                 className="fcardp__spot !p-0 !rounded-[16px]"
-                spotlightColor={themeColors.ember2}
-                intensity={0.2}
-                borderGlow={0.75}
+                spotlightColor={idx % 2 === 0 ? themeColors.ember2 : themeColors.emberB2}
+                intensity={0.22}
+                borderGlow={0.78}
                 spotlightSize={300}
                 style={
                   {

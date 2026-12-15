@@ -402,7 +402,7 @@ export function ChromeNav({
                 >
                   <span
                     className="theme-swatch__dot"
-                    style={{ background: preset.swatch }}
+                    style={{ background: `linear-gradient(135deg, ${preset.swatch} 0%, ${preset.swatchB} 100%)` }}
                     aria-hidden="true"
                   />
                   <span>{preset.label}</span>
