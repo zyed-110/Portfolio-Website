@@ -1,5 +1,6 @@
-import { Suspense, lazy, useCallback, useState } from "react";
+import { Suspense, lazy, useCallback, useMemo, useState } from "react";
 import { ChromeNav } from "./components/ChromeNav";
+import { getGlassFilterMaps } from "./lib/liquidGlass";
 import {
   AcademicsSection,
   CredentialsSection,
@@ -37,6 +38,7 @@ const WorkAndOrbSection = lazy(() =>
 
 export function App() {
   const themeColors = useThemeColors();
+  const glassMaps = useMemo(() => getGlassFilterMaps(), []);
   const [ready, setReady] = useState(false);
   const [activeProject, setActiveProject] = useState<{
     index: number;
@@ -74,7 +76,18 @@ export function App() {
       easing="ease-out"
     >
       <div className="site">
-      <svg aria-hidden="true" width="0" height="0" style={{ position: "absolute", pointerEvents: "none" }}>
+      <svg
+        aria-hidden="true"
+        width="1"
+        height="1"
+        style={{
+          position: "fixed",
+          left: "-9999px",
+          top: "-9999px",
+          opacity: 0,
+          pointerEvents: "none",
+        }}
+      >
         <defs>
           <filter
             id="real-liquid-glass"
@@ -84,25 +97,69 @@ export function App() {
             height="100%"
             colorInterpolationFilters="sRGB"
           >
-            <feImage
-              href={`data:image/svg+xml;utf8,${encodeURIComponent(
-                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" preserveAspectRatio="none"><defs><linearGradient id="gx" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="rgb(255,0,0)"/><stop offset="4%" stop-color="rgb(220,0,0)"/><stop offset="13%" stop-color="rgb(128,0,0)"/><stop offset="87%" stop-color="rgb(128,0,0)"/><stop offset="96%" stop-color="rgb(36,0,0)"/><stop offset="100%" stop-color="rgb(0,0,0)"/></linearGradient><linearGradient id="gy" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgb(0,255,0)"/><stop offset="7%" stop-color="rgb(0,220,0)"/><stop offset="22%" stop-color="rgb(0,128,0)"/><stop offset="78%" stop-color="rgb(0,128,0)"/><stop offset="93%" stop-color="rgb(0,36,0)"/><stop offset="100%" stop-color="rgb(0,0,0)"/></linearGradient></defs><rect width="200" height="100" fill="url(#gx)"/><rect width="200" height="100" fill="url(#gy)" style="mix-blend-mode:screen"/></svg>'
-              )}`}
-              x="0%"
-              y="0%"
-              width="100%"
-              height="100%"
-              preserveAspectRatio="none"
-              result="edgeMap"
-            />
-            <feGaussianBlur in="SourceGraphic" stdDeviation="1.2" result="softBg" />
-            <feDisplacementMap
-              in="softBg"
-              in2="edgeMap"
-              scale="34"
-              xChannelSelector="R"
-              yChannelSelector="G"
-            />
+            {glassMaps.pillUrl ? (
+              <feImage
+                href={glassMaps.pillUrl}
+                preserveAspectRatio="none"
+                result="edgeMap"
+              />
+            ) : null}
+            <feGaussianBlur in="SourceGraphic" stdDeviation="1.4" result="softBg" />
+            {glassMaps.pillUrl ? (
+              <>
+                <feColorMatrix
+                  in="edgeMap"
+                  type="matrix"
+                  values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0"
+                  result="blurAlpha"
+                />
+                <feComposite in="softBg" in2="blurAlpha" operator="in" result="fadedBlur" />
+                <feComposite in="fadedBlur" in2="SourceGraphic" operator="over" result="gradualBlur" />
+                <feDisplacementMap
+                  in="gradualBlur"
+                  in2="edgeMap"
+                  scale="36"
+                  xChannelSelector="R"
+                  yChannelSelector="G"
+                />
+              </>
+            ) : null}
+          </filter>
+          <filter
+            id="real-liquid-glass-quad"
+            x="0%"
+            y="0%"
+            width="100%"
+            height="100%"
+            colorInterpolationFilters="sRGB"
+          >
+            {glassMaps.quadUrl ? (
+              <feImage
+                href={glassMaps.quadUrl}
+                preserveAspectRatio="none"
+                result="edgeMapQuad"
+              />
+            ) : null}
+            <feGaussianBlur in="SourceGraphic" stdDeviation="1.4" result="softQuadBg" />
+            {glassMaps.quadUrl ? (
+              <>
+                <feColorMatrix
+                  in="edgeMapQuad"
+                  type="matrix"
+                  values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0"
+                  result="quadBlurAlpha"
+                />
+                <feComposite in="softQuadBg" in2="quadBlurAlpha" operator="in" result="quadFadedBlur" />
+                <feComposite in="quadFadedBlur" in2="SourceGraphic" operator="over" result="quadGradualBlur" />
+                <feDisplacementMap
+                  in="quadGradualBlur"
+                  in2="edgeMapQuad"
+                  scale="36"
+                  xChannelSelector="R"
+                  yChannelSelector="G"
+                />
+              </>
+            ) : null}
           </filter>
         </defs>
       </svg>
