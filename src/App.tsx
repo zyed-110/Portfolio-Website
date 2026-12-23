@@ -78,24 +78,28 @@ export function App() {
         <defs>
           <filter
             id="real-liquid-glass"
-            x="-20%"
-            y="-20%"
-            width="140%"
-            height="140%"
+            x="0%"
+            y="0%"
+            width="100%"
+            height="100%"
             colorInterpolationFilters="sRGB"
           >
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.008 0.012"
-              numOctaves="2"
-              seed="7"
-              result="noise"
+            <feImage
+              href={`data:image/svg+xml;utf8,${encodeURIComponent(
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" preserveAspectRatio="none"><defs><linearGradient id="gx" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="rgb(255,0,0)"/><stop offset="4%" stop-color="rgb(220,0,0)"/><stop offset="13%" stop-color="rgb(128,0,0)"/><stop offset="87%" stop-color="rgb(128,0,0)"/><stop offset="96%" stop-color="rgb(36,0,0)"/><stop offset="100%" stop-color="rgb(0,0,0)"/></linearGradient><linearGradient id="gy" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgb(0,255,0)"/><stop offset="7%" stop-color="rgb(0,220,0)"/><stop offset="22%" stop-color="rgb(0,128,0)"/><stop offset="78%" stop-color="rgb(0,128,0)"/><stop offset="93%" stop-color="rgb(0,36,0)"/><stop offset="100%" stop-color="rgb(0,0,0)"/></linearGradient></defs><rect width="200" height="100" fill="url(#gx)"/><rect width="200" height="100" fill="url(#gy)" style="mix-blend-mode:screen"/></svg>'
+              )}`}
+              x="0%"
+              y="0%"
+              width="100%"
+              height="100%"
+              preserveAspectRatio="none"
+              result="edgeMap"
             />
-            <feGaussianBlur in="noise" stdDeviation="1.8" result="smoothNoise" />
+            <feGaussianBlur in="SourceGraphic" stdDeviation="1.2" result="softBg" />
             <feDisplacementMap
-              in="SourceGraphic"
-              in2="smoothNoise"
-              scale="84"
+              in="softBg"
+              in2="edgeMap"
+              scale="34"
               xChannelSelector="R"
               yChannelSelector="G"
             />

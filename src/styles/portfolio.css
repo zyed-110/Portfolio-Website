@@ -78,8 +78,8 @@
   --maxw: 1480px;
   --r: 6px;
   --bar-y: 44px;
-  --glass-bg: rgba(255, 255, 255, 0.025);
-  --glass-bg-active: rgba(255, 255, 255, 0.06);
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-bg-active: rgba(255, 255, 255, 0.08);
   --glass-rim: linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.96) 0%,
@@ -152,6 +152,8 @@ html::-webkit-scrollbar-button {
   outline: none;
   border: 0;
   background: var(--glass-bg);
+  backdrop-filter: blur(2.4px) saturate(140%) contrast(1.06) brightness(1.04);
+  -webkit-backdrop-filter: blur(2.4px) saturate(140%) contrast(1.06) brightness(1.04);
   backdrop-filter: url(#real-liquid-glass) saturate(140%) contrast(1.06) brightness(1.04);
   -webkit-backdrop-filter: url(#real-liquid-glass) saturate(140%) contrast(1.06) brightness(1.04);
   box-shadow: var(--glass-shadow);
@@ -671,6 +673,8 @@ html::-webkit-scrollbar-button {
   gap: 8px;
   padding: 6px 10px 6px 14px;
   background: var(--glass-bg);
+  backdrop-filter: blur(2.4px) saturate(140%) contrast(1.06) brightness(1.04);
+  -webkit-backdrop-filter: blur(2.4px) saturate(140%) contrast(1.06) brightness(1.04);
   backdrop-filter: url(#real-liquid-glass) saturate(140%) contrast(1.06) brightness(1.04);
   -webkit-backdrop-filter: url(#real-liquid-glass) saturate(140%) contrast(1.06) brightness(1.04);
   border: 0;
